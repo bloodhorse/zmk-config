@@ -50,7 +50,7 @@
   </div>
 </div>
 <script src="frames.js?v=3"></script>
-<script src="live.js?v=7"></script>
+<script src="live.js?v=9"></script>
 <script>
 const D = window.ANIMS, W = D.w, H = D.h, LIVE = window.LIVE, TICK = window.LIVE_TICK;
 const $ = id => document.getElementById(id);
@@ -201,11 +201,11 @@ function handOf(e) {
   return null;
 }
 // the blade's die is the central's: one roll per key for both halves, and a hit cuts
-// the left now and the right a beat later, whichever of them is showing the blade.
+// one line through both, whichever of them is showing the blade.
 const BL = window.BLADE, bladeDie = window.LIVE_XS(0xb1ade);
 function slash() {
-  const lean = bladeDie(2);
-  for (const [k, s] of Object.entries(sides)) if (s.name === 'blade') LIVE.blade.cut(s.st, lean, k === 'l' ? 0 : BL.lag);
+  const cut = { lean: bladeDie(2), y: -40 + bladeDie(40), drop: 150 + bladeDie(50) };
+  for (const [k, s] of Object.entries(sides)) if (s.name === 'blade') LIVE.blade.cut(s.st, k === 'l' ? 0 : 1, cut);
 }
 function press(code, hand) {
   typed++;
