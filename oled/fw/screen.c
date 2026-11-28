@@ -212,7 +212,7 @@ static void rain_draw(void) {
 }
 
 // lightning
-#define STRIKE_EVERY 4
+#define STRIKE_EVERY 8
 #define SEGS 96
 static struct {
     uint8_t x0, y0, x1, y1, br;

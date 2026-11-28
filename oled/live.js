@@ -72,7 +72,7 @@ function bolt(s) {
   s.segs = segs;
 }
 const lightning = {
-  init(r) { return { r, every: 5, t: -1, segs: [], force: false }; },
+  init(r) { return { r, every: 8, t: -1, segs: [], force: false }; },
   key(s) { if (s.r(s.every) === 0) s.force = true; },
   strike(s) { s.force = true; },
   step(s) {
@@ -147,7 +147,7 @@ const stars = {
 
 // storm: the rain as a background that never hears you, the lightning over it on your keys.
 const storm = {
-  init(r) { return { r, every: 5, rain: rain.init(r), sky: lightning.init(r) }; },
+  init(r) { return { r, every: 8, rain: rain.init(r), sky: lightning.init(r) }; },
   key(s) { s.sky.every = s.every; lightning.key(s.sky); },
   strike(s) { lightning.strike(s.sky); },
   step(s) { rain.step(s.rain); lightning.step(s.sky); },
@@ -155,7 +155,66 @@ const storm = {
   info: s => `rain, and a strike every ~${s.every} keys`,
 };
 
-window.LIVE = { storm, wire, stars, lightning, rain };
+// blade: for a dark room. the glass stays black, and once in a long while one cut goes through it:
+// the stroke sweeps in, flashes, opens into a thin slit wider in the middle, and dissolves.
+// the central rolls the dice for both halves (`BLADE.roll`), so one cut crosses the desk:
+// the left screen first, the right a beat later, the same lean on both.
+const BLADE = { every: 30, lag: 2 };
+function cutPath(s, lean) {
+  const r = s.r, a = r(7), b = W - 1 - r(7);
+  const x0 = lean ? a : b, x1 = lean ? b : a, y0 = -4, y1 = H + 3;
+  const pts = [];
+  const dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1, dy = -(y1 - y0);
+  let x = x0, y = y0, e = dx + dy;
+  for (;;) {
+    pts.push(x, y);
+    if (x === x1 && y === y1) break;
+    const e2 = 2 * e;
+    if (e2 >= dy) { e += dy; x += sx; }
+    if (e2 <= dx) { e += dx; y++; }
+  }
+  if (r(2)) for (let i = 0, j = pts.length - 2; i < j; i += 2, j -= 2) {
+    [pts[i], pts[j]] = [pts[j], pts[i]]; [pts[i + 1], pts[j + 1]] = [pts[j + 1], pts[i + 1]];
+  }
+  s.pts = pts;
+}
+const blade = {
+  init(r) { return { r, t: -1, wait: -1, lean: 0, pts: [] }; },
+  key() {},
+  cut(s, lean, lag) { s.lean = lean; s.wait = lag; },
+  strike(s) { blade.cut(s, s.r(2), 0); },
+  step(s) {
+    if (s.t >= 0 && ++s.t > 23) s.t = -1;
+    if (s.wait >= 0 && s.wait-- === 0) { cutPath(s, s.lean); s.t = 0; }
+  },
+  // t 0-1 the sweep, 2 the flash, 3 the line, 4-7 the slit opens to 5 px, 8-11 it holds with light
+  // leaking through, 12-16 it closes back to one line, 17-23 the line dissolves.
+  draw(s, b) {
+    const t = s.t, r = s.r, p = s.pts, n = p.length >> 1;
+    if (t < 0) return;
+    if (t <= 3) {
+      const to = t === 0 ? (n * 9) >> 4 : n;
+      for (let i = 0; i < to; i++) {
+        put(b, p[2 * i], p[2 * i + 1]);
+        if (t === 2) put(b, p[2 * i] + 1, p[2 * i + 1]);
+      }
+      return;
+    }
+    const g = t <= 7 ? t - 2 : t <= 11 ? 5 : t <= 16 ? 16 - t : 0;
+    const fade = t > 16 ? t - 16 : 0, leak = t >= 8 && t <= 11;
+    for (let i = 0; i < n; i++) {
+      if (fade && r(8) < fade) continue;
+      const w = ((g * 4 * i * (n - i)) / (n * n) + 0.5) | 0, x = p[2 * i], y = p[2 * i + 1], l = x - (w >> 1);
+      put(b, l, y);
+      put(b, l + w, y);
+      if (leak) for (let k = 1; k < w; k++) if (r(3) === 0) put(b, l + k, y);
+    }
+  },
+  info: s => s.t >= 0 ? `cutting, t ${s.t}` : `dark · a cut every ~${BLADE.every} keys`,
+};
+
+window.LIVE = { storm, blade, wire, stars, lightning, rain };
+window.BLADE = BLADE;
 window.LIVE_TICK = TICK;
 window.LIVE_XS = xs;
 })();
