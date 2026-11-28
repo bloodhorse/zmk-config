@@ -345,14 +345,15 @@ const flight = {
   info: s => `speed ${(1 + s.boost / 16).toFixed(1)}×`,
 };
 
-// tesseract: a 4d cube turning through the fourth dimension (xw, zw) and around its vertical axis, seen
-// from a little above, projected 4d to 3d to 2d, so it keeps turning
+// tesseract: a 4d cube turning only through the fourth dimension, mostly in the vertical plane (yw), a
+// little in zw, seen from a fixed tilt; no ordinary spin, so the inner cube visibly swells out through
+// the top and bottom and the outer one sinks inside, projected 4d to 3d to 2d, so it keeps turning
 // itself inside out. big: about a quarter of it hangs off the glass. it floats slowly up and down the
 // strip so it never sits on the same pixels; keys spin it faster for a moment.
 const TV = [], TE = [];
 for (let i = 0; i < 16; i++) TV.push([i & 1 ? 64 : -64, i & 2 ? 64 : -64, i & 4 ? 64 : -64, i & 8 ? 64 : -64]);
 for (let i = 0; i < 16; i++) for (let k = 0; k < 4; k++) if (!(i & (1 << k))) TE.push([i, i | (1 << k)]);
-const TSIZE = 18, TILT = 18;
+const TSIZE = 18, TILT_X = 20, TILT_Y = 24;
 const rot = (v, i, j, a) => { const c = sn(a + 64), sv = sn(a), x = v[i], y = v[j]; v[i] = (x * c - y * sv) / 127 | 0; v[j] = (x * sv + y * c) / 127 | 0; };
 const tesseract = {
   init(r) { return { r, a: r(4096), b: r(4096), c: r(4096), bob: r(4096), boost: 0 }; },
@@ -360,13 +361,13 @@ const tesseract = {
   step(s) {
     s.boost -= (s.boost + 15) >> 4;
     const v = 16 + s.boost;
-    s.a += v >> 2; s.b += (v * 3) >> 4; s.c += v >> 4; s.bob += 1;
+    s.a += (v * 5) >> 4; s.c += v >> 4; s.bob += 1;
   },
   draw(s, b) {
     const cy = H / 2 + (sn(s.bob >> 5) * 34 >> 7), P = [];
     for (const t of TV) {
       const v = t.slice();
-      rot(v, 0, 3, s.a >> 4); rot(v, 2, 3, s.c >> 4); rot(v, 0, 2, s.b >> 4); rot(v, 1, 2, TILT);
+      rot(v, 1, 3, s.a >> 4); rot(v, 2, 3, s.c >> 4); rot(v, 0, 2, TILT_Y); rot(v, 1, 2, TILT_X);
       const k4 = (256 << 8) / (256 - v[3]) | 0;
       const x = (v[0] * k4) >> 8, y = (v[1] * k4) >> 8, z = (v[2] * k4) >> 8;
       const k3 = (384 << 8) / (384 - z) | 0;
