@@ -315,7 +315,69 @@ const aurora = {
   info: s => `flares ${s.flares.length}`,
 };
 
-window.LIVE = { storm, blade, topo, aurora, wire, stars, lightning, rain };
+// flight: a wireframe corridor in the screen's own proportions, frames born far off and flying past
+// the edges, joined at the corners into rails. the corridor bends: its axis is a slow curve, so the
+// vanishing point drifts and you feel the turns. forever forward; keys open the throttle.
+const FRAMES = 8, GAPZ = 40, NEAR = 24, FOCAL = 64, TINY = 4;
+const flight = {
+  init(r) { return { r, d: r(1 << 16), boost: 0, ph: [r(256), r(256)] }; },
+  key(s) { s.boost = Math.min(s.boost + 10, 96); },
+  step(s) { s.boost -= (s.boost + 15) >> 4; s.d += 16 + s.boost; },
+  draw(s, b) {
+    const d = s.d >> 4, cam = d, ax = q => sn((q >> 3) + s.ph[0]) * 40, ay = q => sn((q * 3 >> 4) + s.ph[1]) * 90;
+    const cx0 = ax(cam), cy0 = ay(cam);
+    let prev = null;
+    const first = Math.floor(d / GAPZ) + 1;
+    for (let i = FRAMES - 1; i >= 0; i--) {
+      const at = (first + i) * GAPZ, z = at - d + NEAR;
+      const sc = (FOCAL << 8) / z | 0;
+      const ox = W / 2 + (((ax(at) - cx0) * sc) >> 15), oy = H / 2 + (((ay(at) - cy0) * sc) >> 15);
+      const hw = (W / 2 * sc) >> 8, hh = (H / 2 * sc) >> 8;
+      if (hw < TINY) { prev = null; continue; }
+      const far = hw < 8;
+      const keep = far ? (() => { let n = 0; return () => (n++ & 1) === 0; })() : null;
+      const c = [[ox - hw, oy - hh], [ox + hw, oy - hh], [ox + hw, oy + hh], [ox - hw, oy + hh]];
+      for (let k = 0; k < 4; k++) line(b, c[k][0], c[k][1], c[(k + 1) & 3][0], c[(k + 1) & 3][1], keep);
+      if (prev) for (let k = 0; k < 4; k++) line(b, prev[k][0], prev[k][1], c[k][0], c[k][1], keep);
+      prev = c;
+    }
+  },
+  info: s => `speed ${(1 + s.boost / 16).toFixed(1)}×`,
+};
+
+// tesseract: a 4d cube turning through the fourth dimension (xw, zw) and around its vertical axis, seen
+// from a little above, projected 4d to 3d to 2d, so it keeps turning
+// itself inside out. big: about a quarter of it hangs off the glass. it floats slowly up and down the
+// strip so it never sits on the same pixels; keys spin it faster for a moment.
+const TV = [], TE = [];
+for (let i = 0; i < 16; i++) TV.push([i & 1 ? 64 : -64, i & 2 ? 64 : -64, i & 4 ? 64 : -64, i & 8 ? 64 : -64]);
+for (let i = 0; i < 16; i++) for (let k = 0; k < 4; k++) if (!(i & (1 << k))) TE.push([i, i | (1 << k)]);
+const TSIZE = 18, TILT = 18;
+const rot = (v, i, j, a) => { const c = sn(a + 64), sv = sn(a), x = v[i], y = v[j]; v[i] = (x * c - y * sv) / 127 | 0; v[j] = (x * sv + y * c) / 127 | 0; };
+const tesseract = {
+  init(r) { return { r, a: r(4096), b: r(4096), c: r(4096), bob: r(4096), boost: 0 }; },
+  key(s) { s.boost = Math.min(s.boost + 8, 64); },
+  step(s) {
+    s.boost -= (s.boost + 15) >> 4;
+    const v = 16 + s.boost;
+    s.a += v >> 2; s.b += (v * 3) >> 4; s.c += v >> 4; s.bob += 1;
+  },
+  draw(s, b) {
+    const cy = H / 2 + (sn(s.bob >> 5) * 34 >> 7), P = [];
+    for (const t of TV) {
+      const v = t.slice();
+      rot(v, 0, 3, s.a >> 4); rot(v, 2, 3, s.c >> 4); rot(v, 0, 2, s.b >> 4); rot(v, 1, 2, TILT);
+      const k4 = (256 << 8) / (256 - v[3]) | 0;
+      const x = (v[0] * k4) >> 8, y = (v[1] * k4) >> 8, z = (v[2] * k4) >> 8;
+      const k3 = (384 << 8) / (384 - z) | 0;
+      P.push([W / 2 + ((x * k3 * TSIZE) >> 14), cy + ((y * k3 * TSIZE) >> 14)]);
+    }
+    for (const [i, j] of TE) line(b, P[i][0], P[i][1], P[j][0], P[j][1]);
+  },
+  info: s => `spin ${(1 + s.boost / 16).toFixed(1)}×`,
+};
+
+window.LIVE = { storm, blade, aurora, flight, tesseract, topo, wire, stars, lightning, rain };
 window.BLADE = BLADE;
 window.LIVE_TICK = TICK;
 window.LIVE_XS = xs;
