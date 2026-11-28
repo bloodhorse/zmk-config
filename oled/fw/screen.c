@@ -4,6 +4,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/settings/settings.h>
 #include <zephyr/drivers/display.h>
+#include <zephyr/drivers/i2c.h>
 #include <lvgl.h>
 #include <zmk/behavior.h>
 #include <zmk/event_manager.h>
@@ -465,8 +466,8 @@ static const int8_t SIN[256] = {
 #define SN(p) SIN[(p) & 255]
 
 // aurora: a curtain of rays on a wavy hem, solid at the hem and thinning upward in dashes; the hem
-// wanders the strip over minutes. keys make a ray flare. it dims the panel while it's on.
-#define AURORA_CONTRAST 16
+// sits low, 15-30 px off the bottom. keys make a ray flare. it dims the panel as far as it goes while on.
+#define AURORA_CONTRAST 0
 #define FULL_CONTRAST 128
 #define FLARES 6
 static const uint8_t DASH[8] = {0, 4, 2, 6, 1, 5, 3, 7};
@@ -508,7 +509,7 @@ static void aurora_step(void) {
 }
 
 static void aurora_draw(void) {
-    int base = 84 + ((SN(aph[3] >> 5) * 34) >> 7);
+    int base = 106 + ((SN(aph[3] >> 5) * 10) >> 7);
     for (int x = 0; x < W; x++) {
         int ray = SN(x * 53 + (aph[0] >> 3)) + SN(x * 29 + (aph[1] >> 3)) + (SN(x * 9 + (aph[4] >> 4)) >> 1) - 60;
         for (int i = 0; i < nflare; i++) {
@@ -527,14 +528,25 @@ static void aurora_draw(void) {
     }
 }
 
+// dim goes past what contrast alone does: the precharge period (0xd9) and the VCOMH level (0xdb)
+// go down too, written straight to the panel. lit, they go back to the driver's init values.
+#define PRECHARGE_LIT 0x22
+#define PRECHARGE_DIM 0x11
+#define VCOMH_LIT 0x20
+#define VCOMH_DIM 0x00
+static const struct i2c_dt_spec panel = I2C_DT_SPEC_GET(DT_CHOSEN(zephyr_display));
+
 static void contrast(uint8_t m) {
-    static int16_t now = -1;
-    int16_t want = m == AURORA ? AURORA_CONTRAST : FULL_CONTRAST;
-    if (want == now)
+    static int8_t now = -1;
+    int8_t dim = m == AURORA;
+    if (dim == now)
         return;
     const struct device *dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
-    if (device_is_ready(dev) && !display_set_contrast(dev, want))
-        now = want;
+    if (!device_is_ready(dev) || display_set_contrast(dev, dim ? AURORA_CONTRAST : FULL_CONTRAST))
+        return;
+    uint8_t cmd[] = {0x00, 0xd9, dim ? PRECHARGE_DIM : PRECHARGE_LIT, 0xdb, dim ? VCOMH_DIM : VCOMH_LIT};
+    if (!i2c_write_dt(&panel, cmd, sizeof(cmd)))
+        now = dim;
 }
 
 // the tick

@@ -283,8 +283,8 @@ const topo = {
 
 // aurora: a curtain of rays hanging down the strip. each column is a ray standing on a wavy hem,
 // tall where the curtain is bright and missing where it's dark, solid at the hem and thinning upward
-// in dashes, dithered along the ray only. the hem wanders up and down the strip over minutes, so no
-// band holds the light. keys make a ray flare.
+// in dashes, dithered along the ray only. the hem sits low, 15-30 px off the bottom, and wanders a
+// little over minutes. keys make a ray flare. the firmware dims the panel while it's on.
 const DASH = [0, 4, 2, 6, 1, 5, 3, 7];
 const aurora = {
   init(r) { return { r, ph: [r(4096), r(4096), r(4096), r(4096), r(4096)], flares: [] }; },
@@ -300,7 +300,7 @@ const aurora = {
     s.flares = s.flares.filter(f => f.a > 0);
   },
   draw(s, b) {
-    const p = s.ph, base = 84 + (sn(p[3] >> 5) * 34 >> 7);
+    const p = s.ph, base = 106 + (sn(p[3] >> 5) * 10 >> 7);
     for (let x = 0; x < W; x++) {
       let ray = sn(x * 53 + (p[0] >> 3)) + sn(x * 29 + (p[1] >> 3)) + (sn(x * 9 + (p[4] >> 4)) >> 1) - 60;
       for (const f of s.flares) { const d = Math.abs(x - f.x); if (d < 6) ray += (f.a * (6 - d)) / 6 | 0; }
