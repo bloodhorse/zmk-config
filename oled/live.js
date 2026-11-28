@@ -236,7 +236,86 @@ const blade = {
   info: s => (s.t >= 0 ? `cutting, t ${s.t}` : `dark · a cut every ~${BLADE.every} keys`) + ` · stars ${s.stars.filter(st => !st.off).length}/${STARS}`,
 };
 
-window.LIVE = { storm, blade, wire, stars, lightning, rain };
+// a sine table, 256 steps a turn, -127..127: the firmware bakes the same one.
+const SIN = Int8Array.from({ length: 256 }, (_, i) => Math.round(127 * Math.sin(i * Math.PI / 128)));
+const sn = p => SIN[p & 255];
+// a cheap distance: the octagon, max + min/2. close enough for rings 32 px wide.
+const dist = (dx, dy) => { dx = Math.abs(dx); dy = Math.abs(dy); return dx > dy ? dx + (dy >> 1) : dy + (dx >> 1); };
+
+// topo: a slowly breathing field, plasma made of four sines, drawn as contour lines only, like a map
+// of terrain that shifts over minutes. thin lines, full of them, and calm. keys drop stones: a ring
+// runs out through the contours and settles.
+const TOPO_STEP = 80, RINGS = 6;
+const topo = {
+  init(r) {
+    return { r, ph: [r(4096), r(4096), r(4096), r(4096), r(4096), r(4096)], lv: new Int8Array(W * H), rings: [] };
+  },
+  key(s) {
+    const r = s.r;
+    if (s.rings.length >= RINGS) s.rings.shift();
+    s.rings.push({ x: r(W), y: 8 + r(H - 16), rad: 0, a: 90 });
+  },
+  step(s) {
+    const p = s.ph;
+    p[0] += 3; p[1] += 2; p[2] += 5; p[3] += 1; p[4] += 2; p[5] += 3;
+    for (const g of s.rings) { g.rad += 2; g.a -= 3; }
+    s.rings = s.rings.filter(g => g.a > 0);
+  },
+  draw(s, b) {
+    const p = s.ph, lv = s.lv;
+    const cx = 16 + (sn(p[4] >> 4) * 24 >> 7), cy = 64 + (sn(p[5] >> 4) * 60 >> 7);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let f = sn((x * 3 + y + (p[0] >> 4))) + sn((y * 2 + (p[1] >> 4))) +
+        sn((x * 4 - y * 2 + (p[2] >> 4))) + sn((dist(x - cx, y - cy) * 3 + (p[3] >> 4)));
+      for (const g of s.rings) {
+        const d = Math.abs(dist(x - g.x, y - g.y) - g.rad);
+        if (d < 6) f += (g.a * (6 - d)) / 6 | 0;
+      }
+      lv[y * W + x] = (f + 1024) / TOPO_STEP | 0;
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const v = lv[y * W + x];
+      if ((x < W - 1 && lv[y * W + x + 1] !== v) || (y < H - 1 && lv[(y + 1) * W + x] !== v)) put(b, x, y);
+    }
+  },
+  info: s => `rings ${s.rings.length}`,
+};
+
+// aurora: a curtain of rays hanging down the strip. each column is a ray standing on a wavy hem,
+// tall where the curtain is bright and missing where it's dark, solid at the hem and thinning upward
+// in dashes, dithered along the ray only. the hem wanders up and down the strip over minutes, so no
+// band holds the light. keys make a ray flare.
+const DASH = [0, 4, 2, 6, 1, 5, 3, 7];
+const aurora = {
+  init(r) { return { r, ph: [r(4096), r(4096), r(4096), r(4096), r(4096)], flares: [] }; },
+  key(s) {
+    const r = s.r;
+    if (s.flares.length >= 6) s.flares.shift();
+    s.flares.push({ x: r(W), a: 120 });
+  },
+  step(s) {
+    const p = s.ph;
+    p[0] += 5; p[1] -= 3; p[2] += 2; p[3] += 1; p[4] += 9;
+    for (const f of s.flares) f.a -= 4;
+    s.flares = s.flares.filter(f => f.a > 0);
+  },
+  draw(s, b) {
+    const p = s.ph, base = 84 + (sn(p[3] >> 5) * 34 >> 7);
+    for (let x = 0; x < W; x++) {
+      let ray = sn(x * 53 + (p[0] >> 3)) + sn(x * 29 + (p[1] >> 3)) + (sn(x * 9 + (p[4] >> 4)) >> 1) - 60;
+      for (const f of s.flares) { const d = Math.abs(x - f.x); if (d < 6) ray += (f.a * (6 - d)) / 6 | 0; }
+      if (ray <= 0) continue;
+      const len = Math.min(ray >> 1, 100), hem = base + (sn(x * 5 + (p[2] >> 3)) * 10 >> 7);
+      for (let k = 0; k < len; k++) {
+        const y = hem - k;
+        if ((len - k) * 8 > DASH[(y + x * 3) & 7] * len) put(b, x, y);
+      }
+    }
+  },
+  info: s => `flares ${s.flares.length}`,
+};
+
+window.LIVE = { storm, blade, topo, aurora, wire, stars, lightning, rain };
 window.BLADE = BLADE;
 window.LIVE_TICK = TICK;
 window.LIVE_XS = xs;

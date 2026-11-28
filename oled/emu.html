@@ -37,6 +37,7 @@
       <option>0.25</option><option>0.5</option><option selected>1</option><option>2</option>
       <option>5</option><option>20</option><option>100</option><option>600</option>
     </select></label>
+    <label>contrast <input id="dim" type="range" min="0.15" max="1" step="0.05" value="1"></label>
     <label>glow <input id="glow" type="range" min="0" max="1" step="0.05" value="0.55"></label>
     <label><span>burn map</span><input id="burn" type="checkbox"></label>
     <label>strike every <input id="every" type="range" min="2" max="100" step="1" value="8"><span id="everyv" class="k">8</span></label>
@@ -50,7 +51,7 @@
   </div>
 </div>
 <script src="frames.js?v=3"></script>
-<script src="live.js?v=11"></script>
+<script src="live.js?v=14"></script>
 <script>
 const D = window.ANIMS, W = D.w, H = D.h, LIVE = window.LIVE, TICK = window.LIVE_TICK;
 const $ = id => document.getElementById(id);
@@ -121,6 +122,7 @@ function panel(canvas, pitch, s) {
   c.strokeStyle = '#1c1d22'; c.lineWidth = 1; c.strokeRect(0.5, 0.5, cw - 1, ch - 1);
   c.fillStyle = '#000'; c.fillRect(gx, gt, W * pitch, H * pitch);
   const col = $('col').value, sz = pitch * FILL;
+  c.globalAlpha = +$('dim').value;
   if ($('burn').checked) {
     const h = heatOf(s);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -135,10 +137,11 @@ function panel(canvas, pitch, s) {
       if (bits[y * W + x]) lit.rect(gx + x * pitch, gt + y * pitch, sz, sz);
     const g = +$('glow').value;
     if (g > 0) {
-      c.save(); c.filter = `blur(${pitch * 1.4}px)`; c.globalAlpha = g; c.fillStyle = col; c.fill(lit); c.restore();
+      c.save(); c.filter = `blur(${pitch * 1.4}px)`; c.globalAlpha = g * +$('dim').value; c.fillStyle = col; c.fill(lit); c.restore();
     }
     c.fillStyle = col; c.fill(lit);
   }
+  c.globalAlpha = 1;
   const ref = c.createLinearGradient(0, 0, cw, ch);
   ref.addColorStop(0, 'rgba(255,255,255,0.05)'); ref.addColorStop(0.35, 'rgba(255,255,255,0)');
   c.fillStyle = ref; c.fillRect(0, 0, cw, ch);
@@ -255,7 +258,7 @@ function tick(t) {
 }
 function reset() { setSide('l', $('al').value); setSide('r', $('ar').value); simT = 0; typed = 0; typist.next = 0; draw(); }
 for (const id of ['al', 'ar']) $(id).onchange = () => { save(); setSide(id === 'al' ? 'l' : 'r', $(id).value); $(id).blur(); draw(); };
-for (const id of ['col', 'glow', 'burn', 'spd']) $(id).onchange = $(id).oninput = () => { save(); $(id).blur(); draw(); };
+for (const id of ['col', 'glow', 'burn', 'spd', 'dim']) $(id).onchange = $(id).oninput = () => { save(); $(id).blur(); draw(); };
 $('every').oninput = () => {
   $('everyv').textContent = $('every').value; save();
   for (const s of Object.values(sides)) if (s.st && 'every' in s.st) s.st.every = +$('every').value;
