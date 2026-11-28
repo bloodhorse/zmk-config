@@ -209,6 +209,12 @@
             compatible = "zmk,behavior-screen-key";
             #binding-cells = <0>;
         };
+        // never bound: the central rolls the blade's dice and sends the cut through
+        // it, so one cut crosses both screens (oled/fw/behavior_screen_cut.c)
+        scr_c: scr_c {
+            compatible = "zmk,behavior-screen-cut";
+            #binding-cells = <0>;
+        };
     };
 
     keymap {

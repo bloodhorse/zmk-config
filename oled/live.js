@@ -159,8 +159,12 @@ const storm = {
 // the stroke sweeps in, flashes, opens into a thin slit, holds with light leaking through, closes, dissolves.
 // one cut crosses the desk: both screens are windows on one strip, the left glass, a gap of GAP pixels
 // nobody sees, the right glass, and a single straight line runs through all of it, high on one screen
-// and low on the other. the central rolls the dice and the geometry for both halves (`BLADE.roll`).
+// and low on the other. the central rolls the dice and sends a byte of seed; each half derives the same cut from it.
 const BLADE = { every: 30 }, GAP = 12, SPAN = W + GAP + W;
+function cutOf(seed) {
+  const r = xs(0x9e3779b9 ^ Math.imul(seed, 0x01000193)), lean = r(2), y = -40 + r(40);
+  return { lean, y, drop: 150 + r(50) };
+}
 function cutPath(s) {
   const c = s.cut, x0 = c.lean ? SPAN + 3 : -4, x1 = c.lean ? -4 : SPAN + 3, y0 = c.y, y1 = c.y + c.drop;
   const pts = [], off = s.side ? W + GAP : 0;
@@ -178,7 +182,7 @@ function cutPath(s) {
 const blade = {
   init(r) { return { r, side: 0, t: -1, go: false, cut: null, pts: [] }; },
   key() {},
-  cut(s, side, cut) { s.side = side; s.cut = cut; cutPath(s); s.go = true; },
+  cut(s, side, seed) { s.side = side; s.cut = cutOf(seed); cutPath(s); s.go = true; },
   step(s) { if (s.go) { s.go = false; s.t = 0; } else if (s.t >= 0 && ++s.t > 23) s.t = -1; },
   // t 0-1 the sweep, 2 the flash, 3 the line, 4-7 the slit opens, 8-11 it holds with light
   // leaking through, 12-16 it closes back to one line, 17-23 the line dissolves.
@@ -198,7 +202,7 @@ const blade = {
     for (let i = 0; i < n; i++) {
       const x = p[2 * i], y = p[2 * i + 1];
       if (x < -6 || x > W + 5 || (fade && r(8) < fade)) continue;
-      const w = ((g * 4 * i * (n - i)) / (n * n) + 0.5) | 0, l = x - (w >> 1);
+      const w = ((g * 4 * i * (n - i) + ((n * n) >> 1)) / (n * n)) | 0, l = x - (w >> 1);
       put(b, l, y);
       put(b, l + w, y);
       if (leak) for (let k = 1; k < w; k++) if (r(3) === 0) put(b, l + k, y);

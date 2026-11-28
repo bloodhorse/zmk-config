@@ -1,0 +1,5 @@
+description: The blade's cut, rolled on the central and drawn on both OLEDs (oled/fw/behavior_screen_cut.c)
+
+compatible: "zmk,behavior-screen-cut"
+
+include: zero_param.yaml

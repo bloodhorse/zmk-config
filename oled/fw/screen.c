@@ -15,7 +15,8 @@
 #define TICK_MS 50
 #define BYTES (W * H / 8)
 
-enum { STORM, WIRE, STARS, GEM, MODES };
+// blade took the stars' slot, so a half whose saved pick was the stars wakes on the blade
+enum { STORM, WIRE, BLADE, GEM, MODES };
 
 static uint8_t mode = IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) ? STORM : GEM;
 
@@ -117,6 +118,32 @@ static void switcher(const struct zmk_position_state_changed *ev) {
 static void switcher(const struct zmk_position_state_changed *ev) {}
 #endif
 
+// the blade's dice: the central rolls once per key, either hand, and on a hit sends a seed to both
+// halves through &scr_c (the position carries it). its own state, off the display thread's rnd.
+#define BLADE_EVERY 30
+#if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) && DT_NODE_EXISTS(DT_NODELABEL(scr_c))
+static uint32_t bs;
+
+static int blade_die(int n) {
+    if (!bs)
+        bs = k_cycle_get_32() | 1;
+    bs ^= bs << 13;
+    bs ^= bs >> 17;
+    bs ^= bs << 5;
+    return bs % (uint32_t)n;
+}
+
+static void blade_roll(const struct zmk_position_state_changed *ev) {
+    if (blade_die(BLADE_EVERY))
+        return;
+    struct zmk_behavior_binding b = {.behavior_dev = DEVICE_DT_GET(DT_NODELABEL(scr_c))->name};
+    struct zmk_behavior_binding_event e = {.position = blade_die(256), .timestamp = ev->timestamp};
+    zmk_behavior_invoke_binding(&b, e, true);
+}
+#else
+static void blade_roll(const struct zmk_position_state_changed *ev) {}
+#endif
+
 static int on_position(const zmk_event_t *eh) {
     const struct zmk_position_state_changed *ev = as_zmk_position_state_changed(eh);
     if (ev)
@@ -128,6 +155,7 @@ static int on_position(const zmk_event_t *eh) {
     // both hands drive both screens: the central hears everything, and hands its own
     // presses across so the right half hears them too
     oled_screen_key(ev->position);
+    blade_roll(ev);
 #if DT_NODE_EXISTS(DT_NODELABEL(scr_k))
     if (local) {
         struct zmk_behavior_binding b = {.behavior_dev = DEVICE_DT_GET(DT_NODELABEL(scr_k))->name};
@@ -319,23 +347,94 @@ static void wire_draw(void) {
     }
 }
 
-// stars: a key is a frame; at rest a frame a minute
-#define CREEP (60000 / TICK_MS)
-static int sf, s_pending, s_idle;
+// blade: a black glass, and a rare cut through both screens. both halves are windows on one strip
+// (left glass, a GAP nobody sees, right glass), and one straight line crosses all of it, high on one
+// screen and low on the other. the seed comes from the central; each half derives the same cut.
+#define GAP 12
+#define SPAN (W + GAP + W)
+#define CUT_MAX 256
+static int8_t cx[CUT_MAX];
+static int16_t cy[CUT_MAX];
+static int ncut, cut_t = -1;
+static atomic_t cut_in = ATOMIC_INIT(-1);
 
-static void stars_key(void) {
-    if (s_pending < COLUMN_FRAMES)
-        s_pending++;
+void oled_screen_cut(uint8_t seed) { atomic_set(&cut_in, seed); }
+
+static int cut_rnd(uint32_t *c, int n) {
+    *c ^= *c << 13;
+    *c ^= *c >> 17;
+    *c ^= *c << 5;
+    return *c % (uint32_t)n;
 }
 
-static void stars_step(void) {
-    if (s_pending) {
-        s_pending--;
-        sf = (sf + 1) % COLUMN_FRAMES;
-        s_idle = 0;
-    } else if (++s_idle >= CREEP) {
-        s_idle = 0;
-        sf = (sf + 1) % COLUMN_FRAMES;
+static void cut_path(uint8_t seed) {
+    uint32_t c = 0x9e3779b9u ^ (seed * 0x01000193u);
+    if (!c)
+        c = 0x9e3779b9u;
+    int lean = cut_rnd(&c, 2), y0 = -40 + cut_rnd(&c, 40), y1 = y0 + 150 + cut_rnd(&c, 50);
+    int x0 = lean ? SPAN + 3 : -4, x1 = lean ? -4 : SPAN + 3;
+    int off = IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) ? 0 : W + GAP;
+    int dx = x1 > x0 ? x1 - x0 : x0 - x1, sx = x0 < x1 ? 1 : -1, dy = -(y1 - y0);
+    int x = x0, y = y0, e = dx + dy;
+    ncut = 0;
+    for (;;) {
+        if (ncut < CUT_MAX) {
+            cx[ncut] = x - off;
+            cy[ncut] = y;
+            ncut++;
+        }
+        if (x == x1 && y == y1)
+            return;
+        int e2 = 2 * e;
+        if (e2 >= dy) {
+            e += dy;
+            x += sx;
+        }
+        if (e2 <= dx) {
+            e += dx;
+            y++;
+        }
+    }
+}
+
+static void blade_step(void) {
+    int in = atomic_set(&cut_in, -1);
+    if (in >= 0) {
+        cut_path(in);
+        cut_t = 0;
+    } else if (cut_t >= 0 && ++cut_t > 23)
+        cut_t = -1;
+}
+
+// t 0-1 the sweep, 2 the flash, 3 the line, 4-7 the slit opens, 8-11 it holds with light leaking
+// through, 12-16 it closes back to one line, 17-23 the line dissolves.
+static void blade_draw(void) {
+    int t = cut_t, n = ncut;
+    if (t < 0)
+        return;
+    if (t <= 3) {
+        int to = t == 0 ? (n * 7) >> 4 : n;
+        for (int i = 0; i < to; i++) {
+            put(cx[i], cy[i]);
+            if (t == 2)
+                put(cx[i] + 1, cy[i]);
+        }
+        return;
+    }
+    int g = t <= 7 ? (t - 3) * 2 : t <= 11 ? 8 : t <= 16 ? (16 - t) * 2 : 0;
+    int fade = t > 16 ? t - 16 : 0;
+    bool leak = t >= 8 && t <= 11;
+    for (int i = 0; i < n; i++) {
+        int x = cx[i], y = cy[i];
+        if (x < -6 || x > W + 5 || (fade && rnd(8) < fade))
+            continue;
+        int w = (g * 4 * i * (n - i) + ((n * n) >> 1)) / (n * n), l = x - (w >> 1);
+        put(l, y);
+        put(l + w, y);
+        if (leak)
+            for (int k = 1; k < w; k++)
+                if (rnd(3) == 0)
+                    put(l + k, y);
     }
 }
 
@@ -362,16 +461,17 @@ static void tick(lv_timer_t *timer) {
         switch (m) {
         case STORM: lightning_key(); break;
         case WIRE: wire_key(code); break;
-        case STARS: stars_key(); break;
         }
     }
     memset(pix, 0, BYTES);
     switch (m) {
     case STORM: rain_step(); lightning_step(); rain_draw(); lightning_draw(); break;
     case WIRE: wire_step(); wire_draw(); break;
-    case STARS: stars_step(); memcpy(pix, column_frames[sf], BYTES); break;
     case GEM: memcpy(pix, gem_frames[(k_uptime_get() / GEM_FRAME_MS) % GEM_FRAMES], BYTES); break;
+    case BLADE: blade_step(); blade_draw(); break;
     }
+    if (m != BLADE)
+        atomic_set(&cut_in, -1);
     if (memcmp(pix, prev, BYTES)) {
         memcpy(prev, pix, BYTES);
         blit();
