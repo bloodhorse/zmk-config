@@ -1,8 +1,9 @@
-// the whole screen: four patterns, a 50 ms tick, and both hands driving both halves.
+// the whole screen: five patterns, a 50 ms tick, and both hands driving both halves.
 // a port of oled/live.js line for line; the emulator is where these get designed.
 #include <string.h>
 #include <zephyr/kernel.h>
 #include <zephyr/settings/settings.h>
+#include <zephyr/drivers/display.h>
 #include <lvgl.h>
 #include <zmk/behavior.h>
 #include <zmk/event_manager.h>
@@ -16,7 +17,7 @@
 #define BYTES (W * H / 8)
 
 // blade took the stars' slot, so a half whose saved pick was the stars wakes on the blade
-enum { STORM, WIRE, BLADE, GEM, MODES };
+enum { STORM, WIRE, BLADE, GEM, AURORA, MODES };
 
 static uint8_t mode = IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) ? STORM : GEM;
 
@@ -118,11 +119,13 @@ static void switcher(const struct zmk_position_state_changed *ev) {
 static void switcher(const struct zmk_position_state_changed *ev) {}
 #endif
 
-// the blade's dice: the central rolls once per key, either hand, and on a hit sends a seed to both
-// halves through &scr_c (the position carries it). its own state, off the display thread's rnd.
+// the blade's count: the central counts every key, either hand, and every 25-35 sends a seed to both
+// halves through &scr_c (the position carries it). its own rng, off the display thread's rnd.
 #define BLADE_EVERY 30
+#define BLADE_JITTER 5
 #if IS_ENABLED(CONFIG_ZMK_SPLIT_ROLE_CENTRAL) && DT_NODE_EXISTS(DT_NODELABEL(scr_c))
 static uint32_t bs;
+static int bnext;
 
 static int blade_die(int n) {
     if (!bs)
@@ -134,7 +137,9 @@ static int blade_die(int n) {
 }
 
 static void blade_roll(const struct zmk_position_state_changed *ev) {
-    if (blade_die(BLADE_EVERY))
+    if (!bnext)
+        bnext = BLADE_EVERY - BLADE_JITTER + blade_die(2 * BLADE_JITTER + 1);
+    if (--bnext > 0)
         return;
     struct zmk_behavior_binding b = {.behavior_dev = DEVICE_DT_GET(DT_NODELABEL(scr_c))->name};
     struct zmk_behavior_binding_event e = {.position = blade_die(256), .timestamp = ev->timestamp};
@@ -438,6 +443,100 @@ static void blade_draw(void) {
     }
 }
 
+// a sine table, 256 steps a turn, -127..127 (the emulator's SIN)
+static const int8_t SIN[256] = {
+    0, 3, 6, 9, 12, 16, 19, 22, 25, 28, 31, 34, 37, 40, 43, 46,
+    49, 51, 54, 57, 60, 63, 65, 68, 71, 73, 76, 78, 81, 83, 85, 88,
+    90, 92, 94, 96, 98, 100, 102, 104, 106, 107, 109, 111, 112, 113, 115, 116,
+    117, 118, 120, 121, 122, 122, 123, 124, 125, 125, 126, 126, 126, 127, 127, 127,
+    127, 127, 127, 127, 126, 126, 126, 125, 125, 124, 123, 122, 122, 121, 120, 118,
+    117, 116, 115, 113, 112, 111, 109, 107, 106, 104, 102, 100, 98, 96, 94, 92,
+    90, 88, 85, 83, 81, 78, 76, 73, 71, 68, 65, 63, 60, 57, 54, 51,
+    49, 46, 43, 40, 37, 34, 31, 28, 25, 22, 19, 16, 12, 9, 6, 3,
+    0, -3, -6, -9, -12, -16, -19, -22, -25, -28, -31, -34, -37, -40, -43, -46,
+    -49, -51, -54, -57, -60, -63, -65, -68, -71, -73, -76, -78, -81, -83, -85, -88,
+    -90, -92, -94, -96, -98, -100, -102, -104, -106, -107, -109, -111, -112, -113, -115, -116,
+    -117, -118, -120, -121, -122, -122, -123, -124, -125, -125, -126, -126, -126, -127, -127, -127,
+    -127, -127, -127, -127, -126, -126, -126, -125, -125, -124, -123, -122, -122, -121, -120, -118,
+    -117, -116, -115, -113, -112, -111, -109, -107, -106, -104, -102, -100, -98, -96, -94, -92,
+    -90, -88, -85, -83, -81, -78, -76, -73, -71, -68, -65, -63, -60, -57, -54, -51,
+    -49, -46, -43, -40, -37, -34, -31, -28, -25, -22, -19, -16, -12, -9, -6, -3,
+};
+#define SN(p) SIN[(p) & 255]
+
+// aurora: a curtain of rays on a wavy hem, solid at the hem and thinning upward in dashes; the hem
+// wanders the strip over minutes. keys make a ray flare. it dims the panel while it's on.
+#define AURORA_CONTRAST 16
+#define FULL_CONTRAST 128
+#define FLARES 6
+static const uint8_t DASH[8] = {0, 4, 2, 6, 1, 5, 3, 7};
+static uint32_t aph[5];
+static struct {
+    int8_t x;
+    int16_t a;
+} flares[FLARES];
+static int nflare;
+
+static void aurora_init(void) {
+    for (int i = 0; i < 5; i++)
+        aph[i] = rnd(4096);
+}
+
+static void aurora_key(void) {
+    if (nflare >= FLARES) {
+        memmove(flares, flares + 1, sizeof(flares[0]) * (FLARES - 1));
+        nflare--;
+    }
+    flares[nflare].x = rnd(W);
+    flares[nflare].a = 120;
+    nflare++;
+}
+
+static void aurora_step(void) {
+    aph[0] += 5;
+    aph[1] -= 3;
+    aph[2] += 2;
+    aph[3] += 1;
+    aph[4] += 9;
+    int j = 0;
+    for (int i = 0; i < nflare; i++) {
+        flares[i].a -= 4;
+        if (flares[i].a > 0)
+            flares[j++] = flares[i];
+    }
+    nflare = j;
+}
+
+static void aurora_draw(void) {
+    int base = 84 + ((SN(aph[3] >> 5) * 34) >> 7);
+    for (int x = 0; x < W; x++) {
+        int ray = SN(x * 53 + (aph[0] >> 3)) + SN(x * 29 + (aph[1] >> 3)) + (SN(x * 9 + (aph[4] >> 4)) >> 1) - 60;
+        for (int i = 0; i < nflare; i++) {
+            int d = x > flares[i].x ? x - flares[i].x : flares[i].x - x;
+            if (d < 6)
+                ray += flares[i].a * (6 - d) / 6;
+        }
+        if (ray <= 0)
+            continue;
+        int len = MIN(ray >> 1, 100), hem = base + ((SN(x * 5 + (aph[2] >> 3)) * 10) >> 7);
+        for (int k = 0; k < len; k++) {
+            int y = hem - k;
+            if ((len - k) * 8 > DASH[(y + x * 3) & 7] * len)
+                put(x, y);
+        }
+    }
+}
+
+static void contrast(uint8_t m) {
+    static int16_t now = -1;
+    int16_t want = m == AURORA ? AURORA_CONTRAST : FULL_CONTRAST;
+    if (want == now)
+        return;
+    const struct device *dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+    if (device_is_ready(dev) && !display_set_contrast(dev, want))
+        now = want;
+}
+
 // the tick
 static void blit(void) {
     uint8_t *out = img_map + 8;
@@ -454,6 +553,7 @@ static void blit(void) {
 
 static void tick(lv_timer_t *timer) {
     uint8_t m = mode;
+    contrast(m);
     while (atomic_get(&kt) != atomic_get(&kh)) {
         atomic_val_t t = atomic_get(&kt);
         uint8_t code = kq[t & 31];
@@ -461,6 +561,7 @@ static void tick(lv_timer_t *timer) {
         switch (m) {
         case STORM: lightning_key(); break;
         case WIRE: wire_key(code); break;
+        case AURORA: aurora_key(); break;
         }
     }
     memset(pix, 0, BYTES);
@@ -469,6 +570,7 @@ static void tick(lv_timer_t *timer) {
     case WIRE: wire_step(); wire_draw(); break;
     case GEM: memcpy(pix, gem_frames[(k_uptime_get() / GEM_FRAME_MS) % GEM_FRAMES], BYTES); break;
     case BLADE: blade_step(); blade_draw(); break;
+    case AURORA: aurora_step(); aurora_draw(); break;
     }
     if (m != BLADE)
         atomic_set(&cut_in, -1);
@@ -501,6 +603,7 @@ lv_obj_t *zmk_display_status_screen(void) {
     rs ^= k_cycle_get_32() | 1;
     rain_init();
     wire_init();
+    aurora_init();
 
     lv_obj_t *screen = lv_obj_create(NULL);
     lv_obj_set_style_bg_color(screen, lv_color_white(), LV_PART_MAIN);

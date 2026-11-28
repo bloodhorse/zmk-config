@@ -203,16 +203,18 @@ function handOf(e) {
   if (RIGHT_KEYS.has(k) || e.key === 'Backspace') return 'r';
   return null;
 }
-// the blade's die is the central's: one roll per key for both halves, and a hit cuts
+// the blade's count is the central's: every 25-35 keys, either hand, a cut goes to both halves,
 // one line through both, whichever of them is showing the blade.
 const BL = window.BLADE, bladeDie = window.LIVE_XS(0xb1ade);
+let bladeNext = 0;
 function slash() {
   const seed = bladeDie(256);
   for (const [k, s] of Object.entries(sides)) if (s.name === 'blade') LIVE.blade.cut(s.st, k === 'l' ? 0 : 1, seed);
 }
 function press(code, hand) {
   typed++;
-  if (Object.values(sides).some(s => s.name === 'blade') && bladeDie(BL.every) === 0) slash();
+  if (!bladeNext) bladeNext = BL.every - 5 + bladeDie(11);
+  if (--bladeNext <= 0 && Object.values(sides).some(s => s.name === 'blade')) slash();
   for (const [k, s] of Object.entries(sides)) {
     if (!s.st) continue;
     if ($('hands').checked && hand && hand !== k) continue;
