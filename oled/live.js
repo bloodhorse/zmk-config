@@ -179,14 +179,39 @@ function cutPath(s) {
   }
   s.pts = pts;
 }
+// the pilot light: three single-pixel stars, so the glass doesn't read as dead. each sinks a pixel
+// every 15-20 s (it reads as still, and no pixel holds long enough to burn), wraps to the top in a new
+// column, and goes out for a second now and then. a cut that passes through one puts it out, and it
+// comes back somewhere else 5-10 s later.
+const STARS = 3, SINK = 300, BLINK = 1200;
+function star(s, st) { const r = s.r; st.x = r(W); st.y = r(H); st.per = SINK + r(SINK >> 2); st.k = r(st.per); st.off = 0; st.dead = false; }
 const blade = {
-  init(r) { return { r, side: 0, t: -1, go: false, cut: null, pts: [] }; },
+  init(r) {
+    const s = { r, side: 0, t: -1, go: false, cut: null, pts: [], stars: [] };
+    for (let i = 0; i < STARS; i++) { const st = {}; star(s, st); s.stars.push(st); }
+    return s;
+  },
   key() {},
   cut(s, side, seed) { s.side = side; s.cut = cutOf(seed); cutPath(s); s.go = true; },
-  step(s) { if (s.go) { s.go = false; s.t = 0; } else if (s.t >= 0 && ++s.t > 23) s.t = -1; },
+  step(s) {
+    const r = s.r;
+    if (s.go) { s.go = false; s.t = 0; } else if (s.t >= 0 && ++s.t > 23) s.t = -1;
+    for (const st of s.stars) {
+      if (--st.k <= 0) { st.k = st.per; if (++st.y >= H) { st.y = 0; st.x = r(W); } }
+      if (st.off > 0) { if (--st.off === 0 && st.dead) star(s, st); }
+      else if (r(BLINK) === 0) st.off = 10 + r(20);
+    }
+    if (s.t === 2) {
+      const p = s.pts;
+      for (let i = 0; i < p.length; i += 2)
+        for (const st of s.stars)
+          if (!st.dead && p[i + 1] === st.y && Math.abs(p[i] - st.x) <= 2) { st.dead = true; st.off = 100 + r(100); }
+    }
+  },
   // t 0-1 the sweep, 2 the flash, 3 the line, 4-7 the slit opens, 8-11 it holds with light
   // leaking through, 12-16 it closes back to one line, 17-23 the line dissolves.
   draw(s, b) {
+    for (const st of s.stars) if (!st.off) put(b, st.x, st.y);
     const t = s.t, r = s.r, p = s.pts, n = p.length >> 1;
     if (t < 0) return;
     if (t <= 3) {
@@ -208,7 +233,7 @@ const blade = {
       if (leak) for (let k = 1; k < w; k++) if (r(3) === 0) put(b, l + k, y);
     }
   },
-  info: s => s.t >= 0 ? `cutting, t ${s.t}` : `dark · a cut every ~${BLADE.every} keys`,
+  info: s => (s.t >= 0 ? `cutting, t ${s.t}` : `dark · a cut every ~${BLADE.every} keys`) + ` · stars ${s.stars.filter(st => !st.off).length}/${STARS}`,
 };
 
 window.LIVE = { storm, blade, wire, stars, lightning, rain };
