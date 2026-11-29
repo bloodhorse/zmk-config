@@ -23,6 +23,13 @@ alt+RGUI), alt+Enter types `'`, alt+shift+Enter `"`. alt+`=` is no longer here: 
 It's ten-odd remaps that won't rot. The left-hand Enter is the global
 alt+v = Enter rule.
 
+**The latch** ("Lily58 numpad latch", above the numpad): a digit typed under a held alt sets the
+`numpad` variable, and releasing alt clears it. While it's set, the rest of the right half types
+bare (letters, `,` `.`, number row, `-`, `]`, Enter, Backspace, `?` `&`), so `12,500.75` is one
+hold; before the first digit every alt chord is as usual, and the left half always is. The twins
+are generated from the two Gallium rules by `tools/numpad_latch.py`: rerun it after changing
+either, `russian-gallium/karabiner_rule.py` included.
+
 ## Editing
 
 **`~/.config/karabiner` is a git repo in place** (`bloodhorse/karabiner`): the

@@ -145,8 +145,8 @@ def hand():
 
 
 KARABINER = Path.home() / ".config/karabiner/karabiner.json"
-# the layout tables themselves, not claims
-KARABINER_SKIP = ("Gallium Colstag", "Gallium mod-combos", "Russian Gallium", "Colemak")
+# the layout tables themselves and the mid-number twins, not claims
+KARABINER_SKIP = ("Gallium Colstag", "Gallium mod-combos", "Russian Gallium", "Colemak", "Lily58 numpad latch")
 GALLIUM = dict(zip("qwertyuiopasdfghjkl;zxcvbnm,./", "bldcvjyou,nrtsgphaeixqmwzkf';."))
 KB_MODS = {"command": "cmd", "option": "alt", "control": "ctrl", "shift": "shift"}
 KB_KEYS = {
@@ -174,7 +174,7 @@ def kb_to(to):
             out.append("exec " + Path(words[0]).name if words else "exec")
         elif "key_code" in t:
             out.append("key " + spell(kb_mods(t.get("modifiers", [])), kb_key(t["key_code"])))
-        elif "set_variable" in t:
+        elif "set_variable" in t and t["set_variable"]["name"] != "numpad":
             out.append(f"set {t['set_variable']['name']}")
         elif "select_input_source" in t:
             out.append("input source")
