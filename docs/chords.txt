@@ -22,6 +22,7 @@
 
 ## everything else
    alt-'                     karabiner key 2
+   alt--                     karabiner key '
    ctrl--                    hyprshit  key cmd--
    alt-.                     karabiner key f13
    alt-0                     hyprshit  exec /Users/bekh/tower/forge/hyprshit/probes/tile-toggle.sh
@@ -101,7 +102,6 @@
    alt-shift-cmd-q           hyprshit  nop
    alt-r                     hyprshit  app com.mitchellh.ghostty.fun
    fn-ctrl-r                 macos     window tiling #239
-   alt-return                karabiner key '
    ctrl-right                hyprshit  ws next
    fn-alt-ctrl-right         macos     window tiling #241
    alt-s                     hyprshit  app com.bekh.bare
@@ -112,6 +112,7 @@
    alt-cmd-space             macos     finder search #65 (default)
    alt-shift-space           hyprshit  launch menu
    alt-t                     karabiner key alt-ctrl-cmd-t
+   fuck-t                    hyprshit  exec /Users/bekh/.local/bin/skin toggle
    shit-t                    hyprshit  key cmd-a
    alt-ctrl-cmd-t            iterm     hotkey window (Hotkey Window)
    alt-tab                   hyprshit  launch windows

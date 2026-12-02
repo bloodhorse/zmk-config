@@ -47,7 +47,7 @@ optimum under the current pins.
 - **ё is gone.** bekh never types ё, so the corpus counts every ё as е and ё has no key
   (the model parks it on the virtual `chord` seat at zero frequency, undrawn). alt+е
   can't hold it: е sits inside Karabiner's alt numpad block.
-- **э on alt+⏎** (left thumb holds Space = alt, right thumb taps Enter): it already lives
+- **э on alt+-** (left thumb holds Space = alt, right hand taps -; it was alt+⏎ until a fast Space-Enter roll kept sending messages): it already lives
   there in his ЙЦУКЕН habit. **ъ on the number-row `]`**, where stock ЙЦУКЕН keeps it too:
   a plain key, no chord, and ъ comes up maybe once a week. Before that it was alt + the ь
   key; a right-thumb chord was out (⌫ is word delete, ⌘ a modifier, F19 caps) and so was
@@ -63,7 +63,7 @@ optimum under the current pins.
 - "optimize unpinned" anneals the rest in the browser (~1 s a run, 8 restarts)
 - presets: the twin draft (the layout above) and ЙЦУКЕН for comparison
 - the typing pad: real subtitle lines, type on the board in either input source, the next
-  key glows. alt+⏎ types э.
+  key glows. alt+- types э.
 - state persists in `localStorage["rulayout4"]`; bump the key when a preset changes or the
   page keeps showing the old one
 
@@ -89,7 +89,7 @@ optimum under the current pins.
   shift passes through for capitals, cmd/ctrl chords aren't in it so shortcuts keep Gallium.
   Each physical key is sent as the stock RussianWin key that types our letter, so no custom
   input source is installed. Rerun it after a `TWIN` change, then commit the karabiner repo
-  (`docs/karabiner.md`). э and ъ need no manipulator: alt+⏎ already arrives as RussianWin's
+  (`docs/karabiner.md`). э and ъ need no manipulator: alt+- already arrives as RussianWin's
   quote and `]` is ъ in stock.
 - `ycuken.py`: scores ЙЦУКЕН as bekh has it on this board.
 - `compare.py`: scores ЙЦУКЕН, Диктор, Зубачёв and Редактор on this board against ours and
@@ -129,7 +129,7 @@ curl -sLO https://downloads.wortschatz-leipzig.de/corpora/rus-ru_web-public_2019
   `backslash`), `.` as `semicolon`, `/` as `period`, `p` as `comma`. Mapping by the
   Gallium table instead of karabiner.json made the я key type a period. `GALCODE` in
   the template is the real map; letters are fine by the table.
-- **alt+⏎ never arrives as alt+Enter.** Karabiner's "Lily58: alt numpad + alt+Enter =
+- **alt+- never arrives as alt+-.** Karabiner's "Lily58: alt numpad + alt+- =
   apostrophe" rule turns it into a bare `quote` keycode with alt stripped, which is how
   RussianWin has always given him э. The pad maps `Quote` to э in both modes; the future
   rule can leave that chord alone. The same rule turns alt + the right-hand block (Gallium
