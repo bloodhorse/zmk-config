@@ -18,10 +18,10 @@ Drawn as physical keys (`opt.py` prints the same picture):
     б л д ш ц     й ж о у , ю
   к н р т с г     п в а е и
     х щ м ч з     ь ф ы я .
-             alt+⏎ э
+             alt+- э   (inner bottom, right index)
 ```
 
-Score 265.4 against ЙЦУКЕН's 861 on the same board (lower is better; the units are
+Score 268.4 against ЙЦУКЕН's 861 on the same board (lower is better; the units are
 made up and only compare layouts). All 12 annealing restarts converge on it, so it's the
 optimum under the current pins.
 
@@ -73,7 +73,7 @@ optimum under the current pins.
   frequencies over 35 symbols (33 letters, `,` `.`), each file weighted equally, ё → е.
   Fast (numpy over utf-32), 100 MB in 1.5 s.
 - `opt.py pins.json`: the scorer and the annealer. Seats are QWERTY scancodes (what the
-  board sends) plus two virtual seats: `alt+⏎` (э) and `chord` (ё's parking spot, never typed). Each seat: hand, finger,
+  board sends) plus two virtual seats: `alt+-` (э, a real seat: right index on the inner bottom key) and `chord` (ё's parking spot, never typed). Each seat: hand, finger,
   row, column, effort. The score is effort plus penalties for same-finger bigrams
   (weighted by distance, the heaviest), same-finger skipgrams, index stretches, scissors and
   redirects, minus a bonus for rolls. **The weights in `W` are guesses, not calibrated**: a
@@ -95,7 +95,7 @@ optimum under the current pins.
 - `compare.py`: scores ЙЦУКЕН, Диктор, Зубачёв and Редактор on this board against ours and
   the unpinned optimum (tables from monkeytype's `frontend/static/layouts/*.json`; Диктор
   checked against its author's `.klc`). It adds the right outer home key as a seat for
-  their 11th column. Today: free optimum 229.5, ours 265.4, Зубачёв 339, Редактор 348,
+  their 11th column. Today: free optimum 232.8, ours 268.4, Зубачёв 339, Редактор 348,
   Диктор 350, ЙЦУКЕН 861. The alternatives carry 2–2.5× our same-finger load. They were
   tuned for row-staggered boards and other metrics (Диктор rewards hand alternation), so
   the same-finger column is the fair comparison, not the total.

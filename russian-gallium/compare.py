@@ -24,7 +24,7 @@ m = Model("stats.npz")
 pos = lambda mp: [NAMES.index(mp[c]) for c in m.alpha]
 rows = [(name, m.score(pos(mp))) for name, mp in LAYOUTS.items()]
 rows.append(("русский галлий", m.score(pos(parse(TWIN)))))
-free = min(anneal(m, {"э": "alt+⏎", "ё": "chord"}, 40000, s) for s in range(8))
+free = min(anneal(m, {"э": "alt+-", "ё": "chord"}, 40000, s) for s in range(8))
 rows.append(("free optimum", m.score(free[1])))
 for name, (sc, mt) in sorted(rows, key=lambda r: r[1][0]):
     print(f"{name:15} {sc:6.1f}   same finger {mt['sfb']:5.2f}   effort {mt['effort']:6.1f}   skip {mt['sfs']:5.2f}")

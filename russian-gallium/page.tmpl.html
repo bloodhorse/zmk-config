@@ -97,9 +97,9 @@ L.forEach((row, r) => row.forEach((n, c) => keys.push({ n, x: c * U, y: r * U + 
 keys.push({ n: "=", x: 6 * U, y: 3 * U + 22 });
 const RX = 8.9 * U;
 R.forEach((row, r) => row.forEach((n, c) => keys.push({ n, x: RX + c * U, y: r * U + OFF[5 - c] })));
-keys.push({ n: "-", x: RX - U, y: 3 * U + 22 });
+keys.push({ n: "alt+-", x: RX - U, y: 3 * U + 22 });
 [["F19",2.7],["⌃",3.7],["⌘",4.7],["␣ alt",5.9]].forEach(([n, x], i) => keys.push({ n, x: x * U, y: 4 * U + 18 + (i === 3 ? 12 : 0), ns: true }));
-[["alt+⏎",RX - 1.9 * U],["⌘",RX - 0.7 * U],["⌫",RX + 0.3 * U],["F19",RX + 1.3 * U]].forEach(([n, x], i) => keys.push({ n, x, y: 4 * U + 18 + (i === 0 ? 12 : 0), ns: i !== 0 }));
+[["⏎ hvn",RX - 1.9 * U],["⌘",RX - 0.7 * U],["⌫",RX + 0.3 * U],["F19",RX + 1.3 * U]].forEach(([n, x], i) => keys.push({ n, x, y: 4 * U + 18 + (i === 0 ? 12 : 0), ns: true }));
 
 const board = document.getElementById("board"), els = {};
 for (const k of keys) {
@@ -121,7 +121,7 @@ function at(seat) { const s = SI[seat]; const c = pos.indexOf(s); return c >= 0 
 function render(partners) {
   for (const n in els) {
     const d = els[n], c = at(n), ch = c === null ? "" : D.alpha[c];
-    const gl = n === "alt+⏎" ? "⌥ ⏎" : (D.gallium[n] ?? n);
+    const gl = n === "alt+-" ? "⌥ -" : (D.gallium[n] ?? n);
     d.innerHTML = `<span class="gl">${gl}</span><span class="cy">${ch}</span>` + (heat && c !== null ? `<span class="freq">${(100 * D.uni[c]).toFixed(1)}</span>` : "");
     d.className = "k seat";
     if (ch && TWIN[ch] && D.gallium[n] === TWIN[ch]) d.classList.add("twin");
@@ -230,7 +230,7 @@ function seatOf(e) {
     if (raw) return k in SI ? k : null;
     return GINV[k] ?? null;
   }
-  if (e.code === "Quote") return "alt+⏎";
+  if (e.code === "Quote") return "alt+-";
   if (!raw && GALCODE[e.code]) return GALCODE[e.code];
   const k = RAWCODE[e.code];
   return k && k in SI ? k : null;
@@ -253,7 +253,7 @@ function updatePad() {
 }
 document.addEventListener("keydown", e => {
   const altOnly = e.altKey && !e.metaKey && !e.ctrlKey;
-  const chordSeat = altOnly && e.key === "Enter" ? "alt+⏎" : null;
+  const chordSeat = altOnly && e.code === "Minus" ? "alt+-" : null;
   if (!chordSeat && (e.metaKey || e.ctrlKey || e.altKey)) return;
   e.preventDefault();
   if (e.key === "Enter" && !chordSeat) return nextLine();
