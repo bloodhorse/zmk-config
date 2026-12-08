@@ -27,7 +27,9 @@ compiled once at several terms:
   tried on Space alone and bekh called it horrible.
 - `gtog*`, `motog`: unused. They stay compiled because pruning shifts ids.
 - `scr_l`, `scr_r`, `scr_k`, `scr_c`: the screens' behaviors, ids 45–48,
-  appended last (`docs/oled.md`).
+  appended after the ladders (`docs/oled.md`).
+- `wordl`, `wordr`: HEAVEN's word jumps, mod-morphs on cmd, appended last
+  (`docs/layers.md`).
 
 Retuning a key is rebinding it to another rung:
 `zmkctl set 0 53 mod_tap_balanced_320 LALT SPACE`. Hex params carry no
