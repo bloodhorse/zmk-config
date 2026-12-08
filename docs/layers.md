@@ -113,9 +113,16 @@ is down, a held pinky flips the mic.
 ## HEAVEN (slot 2)
 
 Door: Enter held (pos 54, `ltb280 2 RET`). An inverted-T arrow cross on the
-right with alt+arrows beside it, BT controls on the number row, and `&tog 1`
+right with word jumps beside it, BT controls on the number row, and `&tog 1`
 at pos 55, the only door to CURSE. Pos 2 holds a stray `0xCE` (Keypad @,
 ignored by macOS); undecided.
+
+The word jumps (pos 30, 34) are mod-morphs, `&wordl` / `&wordr`: alt+arrow
+alone, a plain arrow with cmd held and the cmd kept, so cmd on them is
+line start/end, the way bekh thinks of them. Baked `LA(LEFT)` stacked cmd
+into cmd+alt+arrow, which is tab switching. Rejected in Karabiner because it
+can't tell the baked alt from Space's alt and would eat every real
+cmd+alt+arrow from the board.
 
 **Door seats stay transparent on HEAVEN** (Space, both pinkies, the outer
 thumbs, ctrl, gui, shift), so the doors work in any order: Enter then Space

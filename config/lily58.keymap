@@ -215,6 +215,25 @@
             compatible = "zmk,behavior-screen-cut";
             #binding-cells = <0>;
         };
+        // HEAVEN's word jumps: alt+arrow alone, cmd+arrow with cmd held, so the key
+        // stays "an arrow" under cmd (line start/end) instead of cmd+alt+arrow,
+        // which is tab switching.
+        wordl: word_left {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LA(LEFT)>, <&kp LEFT>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+            keep-mods = <(MOD_LGUI|MOD_RGUI)>;
+            display-name = "Word Left";
+        };
+        wordr: word_right {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LA(RIGHT)>, <&kp RIGHT>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+            keep-mods = <(MOD_LGUI|MOD_RGUI)>;
+            display-name = "Word Right";
+        };
     };
 
     keymap {
@@ -264,7 +283,7 @@
 // ------------------------------------------------------------------------------------------------------------
 // |       |     | KP@ |      |      |      |                   |BT_CLR|BT_SEL0|BT_PRV |BT_NXT|   ]   |  KP+  |
 // |       |     |     |      |      |      |                   |LA(Y) |LA+LG(U)|  ^   |      |       |       |
-// |       |     |     |      |      |      |                   |LA(<-)|  <-   |   v   |  ->  |LA(->) |       |
+// |       |     |     |      |      |      |                   |WORD<-|  <-   |   v   |  ->  |WORD-> |       |
 // |       |     |     |      |      |      |        |  |       | F13  |  F18  |   |   |LG(I) |   K   |       |
 //                      |      |      |      |    `   |  |   '   | tog1 |  DEL  |       |
 //
@@ -273,7 +292,7 @@
             bindings = <
 &trans  &trans  &kp 0x700CE &trans &trans &trans                &bt BT_CLR   &bt BT_SEL 0 &bt BT_PRV  &bt BT_NXT   &kp RBKT &kp KP_PLUS
 &trans  &trans  &trans  &trans &trans &trans                    &kp LA(Y)    &kp LA(LG(U)) &kp UP     &trans       &trans &trans
-&trans  &trans  &trans  &trans &trans &trans                    &kp LA(LEFT) &kp LEFT     &kp DOWN    &kp RIGHT    &kp LA(RIGHT) &trans
+&trans  &trans  &trans  &trans &trans &trans                    &wordl       &kp LEFT     &kp DOWN    &kp RIGHT    &wordr        &trans
 &trans  &trans  &trans  &trans &trans &trans &trans   &trans    &kp F13      &kp F18      &kp LS(BSLH) &kp LG(I)   &kp K  &trans
                         &trans &trans &trans &trans      &kp SQT   &tog 1     &kp DEL      &trans
             >;
