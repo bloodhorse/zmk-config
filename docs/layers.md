@@ -113,8 +113,8 @@ is down, a held pinky flips the mic.
 ## HEAVEN (slot 2)
 
 Door: Enter held (pos 54, `ltb280 2 RET`). An inverted-T arrow cross on the
-right with word jumps beside it, BT controls on the number row, and `&tog 1`
-at pos 55, the only door to CURSE. Pos 2 holds a stray `0xCE` (Keypad @,
+right with word jumps beside it, BT controls on the number row, and pos 55
+(the RGUI thumb) transparent. Pos 2 holds a stray `0xCE` (Keypad @,
 ignored by macOS); undecided.
 
 The word jumps (pos 30, 34) are mod-morphs, `&wordl` / `&wordr`: alt+arrow
@@ -131,7 +131,12 @@ Enter-before-Space jumps came out as backticks.
 
 ## CURSE (slot 1), dead weight
 
-No hold door; reachable only through HEAVEN's `&tog 1`. Its alt cells,
+Unreachable: no door at all. It used to be HEAVEN's `&tog 1` at pos 55, and
+that was a trap. An Enter→RGUI-thumb roll resolves the balanced hold and
+latches CURSE, where Enter's seat is `'`, so the way back through HEAVEN is
+gone and only the reset button gets out ("enter types apostrophes, feels like
+a stuck alt"). **Never put a `tog` on a layer behind a hold door without a way
+back on the toggled layer.** Its alt cells,
 numpad and left-hand Enter all became redundant once Space turned into a real
 alt and the rest moved to Karabiner. It's a free slot for whatever comes next
 (a sixth layer would need a build).
