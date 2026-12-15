@@ -30,6 +30,11 @@ hold; before the first digit every alt chord is as usual, and the left half alwa
 are generated from the two Gallium rules by `tools/numpad_latch.py`: rerun it after changing
 either, `russian-gallium/karabiner_rule.py` included.
 
+**Caps lock is both shifts** (the top rule, any keyboard): hold one shift and
+press the other, either order, and caps flips. It's a mandatory-modifier rule,
+not `simultaneous`, so there's no timing window and a lone shift has no lag.
+shitd's `shit-x caps` is the only other way in.
+
 ## Editing
 
 **`~/.config/karabiner` is a git repo in place** (`bloodhorse/karabiner`): the
