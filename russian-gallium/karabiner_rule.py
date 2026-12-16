@@ -1,5 +1,6 @@
 import json, os, sys
 from build_page import TWIN, parse
+import nvim_twins
 
 PATH = os.path.expanduser("~/.config/karabiner/karabiner.json")
 TAG = "Russian Gallium"
@@ -50,6 +51,7 @@ def main():
     rules.insert(at, new)
     open(PATH, "w").write(json.dumps(c, indent=4, ensure_ascii=False) + "\n")
     print(f"rule at index {at}, {len(new['manipulators'])} keys")
+    nvim_twins.write()
 
 
 if __name__ == "__main__":

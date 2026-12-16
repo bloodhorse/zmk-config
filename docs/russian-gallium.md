@@ -90,7 +90,12 @@ optimum under the current pins.
   Each physical key is sent as the stock RussianWin key that types our letter, so no custom
   input source is installed. Rerun it after a `TWIN` change, then commit the karabiner repo
   (`docs/karabiner.md`). э and ъ need no manipulator: alt+- already arrives as RussianWin's
-  quote and `]` is ъ in stock.
+  quote and `]` is ъ in stock. It also runs `nvim_twins.py` (below), so commit the neovim repo too.
+- `nvim_twins.py`: writes `~/tower/forge/neovim/lua/config/ru_twins.lua`, each Cyrillic letter
+  paired with what its seat types under English, read from the live "Gallium Colstag (Lily58"
+  rule in karabiner.json rather than `opt.GALLIUM` (the `,` seat types `/` there, not `'`).
+  nvim maps them in normal mode so a stray Russian key still acts as its Gallium twin; the
+  nvim side is `lua/config/insource.lua`. Needs `../.venv/bin/python` (numpy via `build_page`).
 - `ycuken.py`: scores ЙЦУКЕН as bekh has it on this board.
 - `compare.py`: scores ЙЦУКЕН, Диктор, Зубачёв and Редактор on this board against ours and
   the unpinned optimum (tables from monkeytype's `frontend/static/layouts/*.json`; Диктор
