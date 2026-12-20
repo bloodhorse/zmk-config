@@ -60,7 +60,9 @@ copies in place):
   never is (pos 35's `LS(N7)` is the same event). "shift" there is mandatory
   shift with only caps lock optional, so cmd+shift+3/4/5 (screenshots) and
   alt+shift+5 (shitd's move five) pass. Sitting above the EN `shift+6 → &`
-  rule, it eats English shift+6 before that rule sees it. Below the shit
+  rule, it eats English shift+6 before that rule sees it: that rule is dead
+  on the Lily (the `!! shift-6` clash in `chords.txt` is this) but stays,
+  since `tools/numpad_latch.py` copies its `to` for the latch. Below the shit
   rules, above the Gallium block.
 
 **Bare isn't bare under fuck or shit.** They're variables, not modifiers, so
