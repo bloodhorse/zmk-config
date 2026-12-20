@@ -1,10 +1,30 @@
 # musings over the RU layout
 
 A custom ЙЦУКЕН `.keylayout` so that symbol keys give the same glyph regardless
-of which language macOS is in. **Built, never cut over**, and since then
-Russian Gallium (`russian-gallium.md`) took over the Russian question: this
-plan's generator is how that layout gets baked once it stops moving. Pick up
-from "Where it stands".
+of which language macOS is in. **Built, never cut over, and parked.** Two
+things took its jobs away:
+
+- **Russian Gallium** (`russian-gallium.md`) took over the Russian letters.
+  This plan's generator is still how that layout gets baked into a real
+  `.keylayout` once it stops moving; that's what the bundle is for now.
+- **The shifted-digit half is solved another way.** The digits moved to shit
+  (`layers.md`), and shit + shift + numpad 2 3 4 6 7 is a shitd `type` line
+  that types `@ # $ ^ &` as characters, so they're the same in both
+  languages with RussianWin untouched. RussianWin has those five on no key at
+  all, so only a typed character or a custom layout could ever give them.
+
+## What still isn't uniform
+
+- The Russian `" № ; : ?` still sit on the number row's shifted digits:
+  shift + 2 3 4 6 there types `" № ; :` under Russian and `@ # $ &` under
+  English (the EN `shift+6 → &` rule). shift+7 is `?` in both only because
+  the EN `shift+7 → ?` rule bends English to match.
+- Brackets, braces, `< >`, `'`, backtick, `~`, `|` have no Russian-side
+  answer: under Russian their seats are letters.
+- The obvious tool for both is more `type` lines under shit (a character
+  typed by shitd is the same in any layout). Nobody has drawn that grid yet.
+
+Pick up from "Where it stands".
 
 ## The problem in one line
 
@@ -153,9 +173,9 @@ mod-morph is the answer when he is.
   `shift+7 → ?` rule is still in place until cutover removes it.
 - Board: base pos 35 is still `mtb280 F20 LS(N7)`; cutover rebinds its tap to
   `INT_RO` (a `set`, not a `kp`: the hold stays) and the mirror in
-  `config/lily58.keymap` must follow by hand. The old `shit` layer's
-  shift+digit cells are gone; shit's digits are Karabiner's F-row media rule
-  now (`layers.md`).
+  `config/lily58.keymap` must follow by hand. The shift+digit symbols the
+  delta gives are already uniform through shitd's `type` lines under shit, so
+  at cutover that part of the delta is redundant, not wrong.
 - Not bound anywhere yet, both free to place on a layer whenever: `KP_SLASH`
   (uniform `/`), and the spares `INT_YEN` `KP_COMMA` `NON_US_BSLH` for
   uniform `: " ;`. `INT_RO` takes pos 35 at cutover.
