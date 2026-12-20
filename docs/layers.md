@@ -41,7 +41,11 @@ cmd+digit; that and the cross-language symbol problem live in
 - **Thumbs:** `50 F19/shit · 51 LCTRL · 52 LGUI · 53 Space/LALT | 54 Enter/HEAVEN ·
   55 RGUI · 56 BSPC · 57 F19/shit`. Space is `mtb280 LALT SPACE`: tap Space, hold
   a real Left Alt, so every alt chord works without a cell. Balanced, so a
-  roll off Space stays a space (`docs/board.md` has the regime).
+  roll off Space stays a space (`docs/board.md` has the regime). On the mac
+  **alt + the right-hand block (y o u / h a e / f / ;) is eaten** for the
+  training period, so the only numpad is shit's and no alt chord can live on
+  those nine seats until the eat is lifted (`docs/karabiner.md`). alt+- is
+  `'` (э in Russian); Space + the right cmd thumb is a plain alt+cmd.
 - **pos 24**, the left home-row pinky: `~` on tap, F20 on hold (`mtb280 F20 GRAVE`).
 - **pos 35**, the right home-row pinky: `?` on tap (`LS(N7)`, which is the
   ЙЦУКЕН chord, and Karabiner's EN-gated `shift+7 → ?` covers English), F20 on

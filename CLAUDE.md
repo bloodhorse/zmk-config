@@ -182,7 +182,9 @@ the row is eaten wherever the numpad's shift gives the same thing (English
 1–6 8 9 0, Russian 1 5 8 9 0; Russian keeps its `" № ; :`, shift+7 stays
 `?`), so the hand unlearns the row. shit + the row is a real F1..F10, shit +
 `]` `[` volume. The board still sends digits; cmd, alt and fuck digits are
-untouched. Under Russian, shift+esc types ё.
+untouched. Under Russian, shift+esc types ё. **The old alt numpad is eaten
+for training**: alt + the right-hand block does nothing, which blocks any alt
+chord on those nine seats until bekh frees them; alt+- is still `'` / э.
 
 **The bottom-right symbols match across languages**: shift on the `/` seat
 is `|` in both, Russian shift on я `,` `.` types `: < >` like English's
@@ -212,16 +214,19 @@ Open:
 - **The screens:** bekh lives with the storm by day (a strike every ~8 keys,
   `STRIKE_EVERY`) and the aurora at night. The tesseract and topo are parked in
   the emulator waiting for a change he hasn't named yet (`docs/oled.md`).
-- **Not pressed through yet:** the bottom-right symbols (shift on the `/`
-  seat `|` in both languages, Russian shift on я `,` `.` → `: < >` in kitty
-  and outside it, fuck + `/` → `\` in both, Enter + `/` unchanged), the shifted number row (eaten in both
+- **Not pressed through yet:** alt + the right-hand block doing nothing,
+  alt+- still `'` / э and alt+shift+- `"`, Space + the right cmd thumb as
+  alt+cmd; the rest of the bottom-right symbols (fuck + `/` → `\` in both,
+  English shift + `/` → `|` if that wasn't the language bekh tried,
+  `: | < >` outside kitty, Enter + `/` unchanged); the shifted number row (eaten in both
   languages, Russian's `" № ; :` alive, shift+7 still `?`, cmd+shift+3/4/5
   and alt+shift+5 still firing), shift+esc → ё under Russian (lowercase, and
-  not к), the Karabiner alt numpad, alt+`=` /
+  not к), alt+`=` /
   alt+shift+`=` (shitd's launchers), every fuck chord through the real board,
   and every fuck and shit chord on the mini. Pressed through on the mac: the
-  shit numpad and its symbols in both languages, the bare media row, and
-  shit + the row (a real F1, seen in `kitten show-key -m kitty`). The alt on
+  shit numpad and its symbols in both languages, the bare media row,
+  shit + the row (a real F1, seen in `kitten show-key -m kitty`), and Russian
+  `: | > <` on shift + я ы . , in kitty. The alt on
   Space is in daily use (alt-w, alt-tab, alt-d in shitd's log).
 - **fuck and shit chords move under Russian input.** shitd names a key by
   its keycode through the ASCII layout, the English Gallium rule translates
@@ -232,8 +237,6 @@ Open:
 - **`zmkctl verify` hangs** right after a clean `dump`, chained or alone
   (python holding `/dev/cu.usbmodem…`, no Studio running). Undiagnosed; the
   next try found the board off the cable.
-- **Waiting on bekh:** retire the alt numpad on Space and its latch now that
-  shit has one, or keep both.
 - **The mini has no twin** for the shit numpad, its symbols or the media row:
   keyd's `[shit]` has no numpad and the row there still types digits.
 - bekh wants blank keycaps on the number row; that's his hands.

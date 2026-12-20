@@ -55,7 +55,7 @@ optimum under the current pins.
   (`grave_accent_and_tilde`) bare, so it's always a lowercase ё, never Ё. The model
   doesn't know about it: the corpus still counts every ё as е and parks ё on the virtual
   `chord` seat at zero frequency, undrawn. alt+е couldn't hold it, since е sits inside
-  Karabiner's alt numpad block. Karabiner never runs a rule's output back through the
+  the alt block Karabiner eats. Karabiner never runs a rule's output back through the
   rules, so the grave the ё manipulator sends isn't turned into к by the grave seat's own
   manipulator.
 - **э on alt+-** (left thumb holds Space = alt, right hand taps -; it was alt+⏎ until a fast Space-Enter roll kept sending messages): it already lives
@@ -152,11 +152,12 @@ curl -sLO https://downloads.wortschatz-leipzig.de/corpora/rus-ru_web-public_2019
   `tools/shit_rules.py`). The period seat works raw by luck: QWERTY `/` is RussianWin's
   period. `@ # $ ^ &` under shit come from shitd's `type` lines; RussianWin also has them
   on option + 2 3 4 6 7, so a keycode route exists too (`docs/karabiner.md`).
-- **alt+- never arrives as alt+-.** Karabiner's "Lily58: alt numpad + alt+- =
-  apostrophe" rule turns it into a bare `quote` keycode with alt stripped, which is how
+- **alt+- never arrives as alt+-.** Karabiner's "Lily58: alt+- = apostrophe" rule
+  turns it into a bare `quote` keycode with alt stripped, which is how
   RussianWin has always given him э. The pad maps `Quote` to э in both modes; the future
-  rule can leave that chord alone. The same rule turns alt + the right-hand block (Gallium
-  y o u / h a e / f / ;) into digits, so no alt chord for a letter can live there.
+  rule can leave that chord alone. The same rule eats alt + the right-hand block (Gallium
+  y o u / h a e / f / ;) for the training period, so no alt chord for a letter can live
+  there while the eat stands; the day it's lifted, those seats are bindable.
 
 ## Next
 

@@ -20,7 +20,7 @@
    f20  none: held as a modifier, every chord on it is eaten
 
 ## everything else
-   alt-'                     karabiner key 2
+   alt-'                     karabiner key vk_none
    alt--                     karabiner key '
    ctrl--                    hyprshit  key cmd--
    alt-.                     karabiner key f13
@@ -57,7 +57,7 @@
    shit-shift-7              hyprshit  type &
    shift-8                   karabiner key vk_none
    shift-9                   karabiner key vk_none
-   alt-;                     karabiner key 3
+   alt-;                     karabiner key vk_none
    alt-=                     hyprshit  launch apps
    cmd-=                     hyprshit  launch tray
    ctrl-=                    hyprshit  key cmd-=
@@ -71,7 +71,7 @@
    alt-`                     hyprshit  ws special
    cmd-`                     macos     next window #27 (default)
    alt-shift-`               hyprshit  move special
-   alt-a                     karabiner key 5
+   alt-a                     karabiner key vk_none
    fuck-ctrl-a               hyprshit  key cmd-alt-j
    alt-b                     hyprshit  flip
    shit-b                    hyprshit  bind
@@ -81,7 +81,7 @@
    fuck-d                    hyprshit  exec /Users/bekh/bin/display-dim-toggle --nameLike=Built-in
    shit-d                    hyprshit  key cmd-up
    ctrl-down                 macos     app windows #33 (default)
-   alt-e                     karabiner key 6
+   alt-e                     karabiner key vk_none
    fuck-e                    hyprshit  app com.apple.finder
    alt-shift-e               hyprshit  place right-half
    fuck-ctrl-e               hyprshit  key cmd-alt-l
@@ -89,12 +89,12 @@
    alt-esc                   hyprshit  ws esc
    alt-shift-esc             hyprshit  move esc
    ctrl-cmd-esc              karabiner key alt-cmd-esc
-   alt-f                     karabiner key 1
+   alt-f                     karabiner key vk_none
    fn-ctrl-f                 macos     window tiling #237
    f11                       macos     show desktop #36 (default)
    alt-g                     karabiner key alt-ctrl-cmd-g
    alt-ctrl-cmd-g            hyprshit  launch clip
-   alt-h                     karabiner key 4
+   alt-h                     karabiner key vk_none
    alt-cmd-h                 karabiner set gallium_off
    alt-shift-h               hyprshit  place left-half
    fuck-ctrl-h               hyprshit  key cmd-alt-h
@@ -106,7 +106,7 @@
    shit-m                    hyprshit  mode
    alt-cmd-m                 hyprshit  mode
    alt-shift-m               hyprshit  app com.mimestream.Mimestream
-   alt-o                     karabiner key 8
+   alt-o                     karabiner key vk_none
    fuck-ctrl-o               hyprshit  key cmd-alt-k
    alt-shift-p               hyprshit  exec /Users/bekh/bin/span-play
    ctrl-shift-p              karabiner exec tts-ctl
@@ -132,7 +132,7 @@
    alt-ctrl-cmd-t            iterm     hotkey window (Hotkey Window)
    alt-tab                   hyprshit  launch windows
    cmd-tab                   karabiner input source
-   alt-u                     karabiner key 9
+   alt-u                     karabiner key vk_none
    ctrl-up                   macos     mission control #32 (default)
    fn-alt-ctrl-up            macos     window tiling #245
    alt-v                     karabiner key return
@@ -140,7 +140,7 @@
    alt-w                     hyprshit  app net.kovidgoyal.kitty
    fuck-w                    hyprshit  summon net.kovidgoyal.kitty
    shit-x                    hyprshit  caps
-   alt-y                     karabiner key 7
+   alt-y                     karabiner key vk_none
    alt-z                     hyprshit  place full
    alt-shift-z               hyprshit  app dev.zmk.studio
 

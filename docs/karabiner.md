@@ -16,23 +16,22 @@ Don't emulate a layer in Karabiner. It has no layers, only variables, so a
 layer turns into N hand-enumerated conditional remaps: a second copy of the
 layout that will drift from the first.
 
-Two deliberate exceptions, both small and closed: the alt numpad, and the
-shit rules with the number row (their own section below, generated).
+Two deliberate exceptions, both small and closed: the alt+- rule with its
+eaten seats, and the shit rules with the number row (their own section
+below, generated).
 
-**"Lily58: alt numpad + …"**: when Space became a real Alt, CURSE's non-alt
-cells moved here as static option remaps scoped to the Lily58. Alt plus the
-right-hand block types bare digits (`0` on alt+RGUI), alt+- types `'`,
+**"Lily58: alt+- = apostrophe, and the old alt numpad seats eaten"**
+(hand-written): alt+- sends a bare quote, so `'` in English and э in Russian,
 alt+shift+- `"` (moved off alt+Enter: a fast Space-Enter roll came out as a
-space and a sent message). alt+`=` is no longer here: shitd binds it straight
-(the kitty launcher, alt+shift+`=` the old one). Ten-odd remaps that won't
-rot. The left-hand Enter is the global alt+v = Enter rule.
-
-**The latch** ("Lily58 numpad latch", above the numpad): a digit typed under a held alt sets the
-`numpad` variable, and releasing alt clears it. While it's set, the rest of the right half types
-bare (letters, `,` `.`, number row, `-`, `]`, Enter, Backspace, `?` `&`), so `12,500.75` is one
-hold; before the first digit every alt chord is as usual, and the left half always is. The twins
-are generated from the two Gallium rules by `tools/numpad_latch.py`: rerun it after changing
-either, `russian-gallium/karabiner_rule.py` included.
+space and a sent message). **Alt + the right-hand block (Gallium y o u /
+h a e / f / ;) is eaten, `vk_none`, for the training period**: the old alt
+numpad is gone so the hand learns shit's, and a wrong reach does nothing
+instead of typing an option glyph. While the eat stands, no alt chord can
+live on those nine seats; lift it and they're free to bind. Space + the right
+cmd thumb is a plain alt+cmd. alt+`=` is shitd's (the kitty launcher,
+alt+shift+`=` the old one). The left-hand Enter is the global alt+v = Enter
+rule. The alt numpad's latch is gone with it; `tools/numpad_latch.py` stays
+in the tree and refuses to run.
 
 **Caps lock is both shifts** (the top rule, any keyboard): hold one shift and
 press the other, either order, and caps flips. It's a mandatory-modifier rule,
@@ -64,10 +63,9 @@ copies in place):
   never is (pos 35's `LS(N7)` is the same event). "shift" there is mandatory
   shift with only caps lock optional, so cmd+shift+3/4/5 (screenshots) and
   alt+shift+5 (shitd's move five) pass. Sitting above the EN `shift+6 → &`
-  rule, it eats English shift+6 before that rule sees it: that rule is dead
-  on the Lily (the `!! shift-6` clash in `chords.txt` is this) but stays,
-  since `tools/numpad_latch.py` copies its `to` for the latch. Below the shit
-  rules, above the Gallium block.
+  rule, it eats English shift+6 before that rule sees it (the `!! shift-6`
+  clash in `chords.txt` is this). Below the shit rules, above the Gallium
+  block.
 
 **Bare isn't bare under fuck or shit.** They're variables, not modifiers, so
 to Karabiner fuck+3 is a bare 3. A `from` with no mandatory modifiers and
@@ -79,7 +77,7 @@ keys. The row is also gated like the Gallium rules (`gallium_off` 0, not
 `game`), so games get digits.
 
 **A manipulator's output never goes back through the rules.** The numpad's
-digits and the alt latch's digits don't reach the bare row rule, the same
+digits don't reach the bare row rule, the same
 way Gallium's `q → b` isn't re-translated by the `b` manipulator.
 
 **RussianWin has `| < >` only under option+shift** (backslash, comma,
@@ -149,11 +147,11 @@ right precedence.
   sends each physical key as the stock RussianWin key that types bekh's letter
   there, plus shift+esc → ё (RussianWin's grave, bare) and shift on я ы , . →
   `: | < >` (the English symbols on those seats).
-  **"Gallium Colstag (Lily58 Only)" is hand-written**: generators read it
-  (`numpad_latch.py`, `nvim_twins.py`), none writes it. Its shifted `/` seat
+  **"Gallium Colstag (Lily58 Only)" is hand-written**: `nvim_twins.py` reads
+  it, nothing writes it. Its shifted `/` seat
   sends shift+backslash, a pipe. Either way every letter
   seat is a live letter in both languages, so modifier seats are the only ones
-  free in both. Rerun `tools/numpad_latch.py` after the Russian generator.
+  free in both.
 - **A rule sitting in `karabiner.json` proves nothing.** It may be disabled
   or shadowed. Verify by pressing keys.
 - **Password fields kill alt-only hotkeys.** Secure input makes macOS drop any
@@ -204,6 +202,11 @@ bekh wants the dead ones gone and hasn't picked them yet.
 - **Off already:** Colemak Mod-DH, tap-cmd → Clear.
 - **Likely dead:** "Lily58 spares → EN symbols" (the inert half of the RU
   scheme), ctrl+cmd+esc → force quit (a workaround from when there was no alt).
+- **Half dead:** `shift+6 → &` (EN). On the Lily the number row eats English
+  shift+6 first, so it only fires there in a game, with Gallium off, or under
+  fuck. It has no device gate, so it still turns shift+6 into `&` on every
+  other keyboard, the MacBook's included. `shift+7 → ?` is live: pos 35's `?`
+  needs it.
 - **Ask about:** side pad, AB Shutter3, side-keyboard Num5, the three EN/RU
   toggles left (Space+[, ctrl+shift tap, cmd+tab), ctrl+shift+P TTS pause,
   cmd+shift+3 main display, the second profile "hop".

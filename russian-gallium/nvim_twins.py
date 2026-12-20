@@ -18,7 +18,7 @@ OUT = os.path.expanduser("~/tower/forge/neovim/lua/config/ru_twins.lua")
 ABC = {"comma": (",", "<"), "period": (".", ">"), "slash": ("/", "?"), "semicolon": (";", ":"),
        "quote": ("'", '"'), "backslash": ("\\", "|"), "open_bracket": ("[", "{"),
        "close_bracket": ("]", "}"), "grave_accent_and_tilde": ("`", "~")}
-# alt+- arrives as a bare quote with alt stripped (the "alt numpad" rule), under both sources
+# alt+- arrives as a bare quote with alt stripped (the "Lily58: alt+-" rule), under both sources
 SEAT_CODE = {";": "semicolon", ",": "comma", ".": "period", "/": "slash", "[": "open_bracket",
              "]": "close_bracket", "`": "grave_accent_and_tilde", "alt+-": "quote"}
 

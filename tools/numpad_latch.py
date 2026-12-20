@@ -82,4 +82,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    sys.exit("retired: the alt numpad seats are eaten for training, so nothing can arm the latch (docs/karabiner.md)")
