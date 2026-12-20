@@ -95,9 +95,10 @@ Gallium steps aside for both, so under Russian the raw QWERTY keycode is
 named. fuck + bekh's e is fuck-e in English and fuck-l in Russian. Open,
 not fixed.
 
-**RussianWin has no `@ # $ ^ &` on any key.** No keycode from the board or
-Karabiner can make them under Russian input; only shitd's `type` (the
-`shit-shift-2/3/4/6/7` lines) or a custom layout can.
+**RussianWin has `@ # $ ^ &` on option + 2 3 4 6 7.** The live answer is
+shitd's `type` (the `shit-shift-2/3/4/6/7` lines), which works and stays,
+but a RU-gated Karabiner manipulator sending right_option + the digit would
+do it too, and would also work under secure input, where shitd is blind.
 
 **Russian Gallium steps aside while shit is held** (`variable_unless shit`),
 so under Russian input a seat pressed with shit arrives as a raw QWERTY

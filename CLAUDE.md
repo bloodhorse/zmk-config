@@ -111,8 +111,11 @@ bekh says the intent in his words ("put Finder on FUCK+e"). Then:
    touched. Only something no chord can reach gets a board seat (`zmkctl`,
    which saves), on an F-key. A symbol that must come out the same in both
    languages is a `type` line (`shit-shift-2 type @`): shitd types the
-   character itself, and that's the only way to get `@ # $ ^ &` under
-   Russian input, which has them on no key.
+   character itself, under any input source. Before reaching for one, ask
+   the layout (`keylayout/dumplayout com.apple.keylayout.RussianWin json`):
+   RussianWin hides more than it shows on option and option+shift (`@ # $ ^
+   &` on option + 2 3 4 6 7, `| < >` on option+shift), and a Karabiner
+   keycode works in password fields where shitd is blind.
 3. `make chords`, and commit both repos.
 4. Ask "mini too?": a fuck or shit chord there is a line in keyd's
    `[fuck]` / `[shit]` (`docs/layers.md`).

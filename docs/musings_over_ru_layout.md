@@ -10,8 +10,9 @@ things took its jobs away:
 - **The shifted-digit half is solved another way.** The digits moved to shit
   (`layers.md`), and shit + shift + numpad 2 3 4 6 7 is a shitd `type` line
   that types `@ # $ ^ &` as characters, so they're the same in both
-  languages with RussianWin untouched. RussianWin has those five on no key at
-  all, so only a typed character or a custom layout could ever give them.
+  languages with RussianWin untouched. RussianWin does have the five, on
+  option + 2 3 4 6 7, so a Karabiner keycode (right option, for kitty) would
+  give them as well; `type` was picked first and works.
 
 ## What is uniform now
 

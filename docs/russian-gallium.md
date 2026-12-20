@@ -150,8 +150,8 @@ curl -sLO https://downloads.wortschatz-leipzig.de/corpora/rus-ru_web-public_2019
   there: the shit numpad's comma seat typed з. Anything under shit that must type
   punctuation in Russian needs its own RU-gated manipulator (the numpad's comma has one, in
   `tools/shit_rules.py`). The period seat works raw by luck: QWERTY `/` is RussianWin's
-  period. And RussianWin has no `@ # $ ^ &` on any key, so those come from shitd's `type`
-  lines under shit, never from a keycode (`docs/karabiner.md`).
+  period. `@ # $ ^ &` under shit come from shitd's `type` lines; RussianWin also has them
+  on option + 2 3 4 6 7, so a keycode route exists too (`docs/karabiner.md`).
 - **alt+- never arrives as alt+-.** Karabiner's "Lily58: alt numpad + alt+- =
   apostrophe" rule turns it into a bare `quote` keycode with alt stripped, which is how
   RussianWin has always given him э. The pad maps `Quote` to э in both modes; the future
