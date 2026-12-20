@@ -85,6 +85,7 @@
    alt-shift-h               hyprshit  place left-half
    fuck-ctrl-h               hyprshit  key cmd-alt-h
    alt-j                     hyprshit  exec /Users/bekh/bin/jot-toggle.sh
+   alt-l                     hyprshit  app com.bekh.lightning
    fuck-l                    hyprshit  exec /Users/bekh/bin/display-dim-toggle "--nameLike=Mi Monitor"
    fn-alt-ctrl-left          macos     window tiling #240
    cmd-m                     hyprshit  nop
