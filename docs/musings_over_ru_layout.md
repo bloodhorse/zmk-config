@@ -13,14 +13,25 @@ things took its jobs away:
   languages with RussianWin untouched. RussianWin has those five on no key at
   all, so only a typed character or a custom layout could ever give them.
 
+## What is uniform now
+
+All through Karabiner and shitd, RussianWin untouched:
+
+- `@ # $ ^ &` on shit + shift + numpad (shitd `type`), `! % * ( )` the same
+  shifted digits in both layouts.
+- `|` on shift + the `/` seat, `: < >` on shift + `; , .` (Russian: я , .),
+  `\` on fuck + the `/` seat. RussianWin had `| < >` all along, under
+  option+shift; Karabiner sends those keys.
+- `?` on pos 35 (the EN `shift+7 → ?` rule), digits on shit's numpad.
+
 ## What still isn't uniform
 
 - The Russian `" № ; : ?` still sit on the number row's shifted digits:
   shift + 2 3 4 6 there types `" № ; :` under Russian and `@ # $ &` under
   English (the EN `shift+6 → &` rule). shift+7 is `?` in both only because
   the EN `shift+7 → ?` rule bends English to match.
-- Brackets, braces, `< >`, `'`, backtick, `~`, `|` have no Russian-side
-  answer: under Russian their seats are letters.
+- Brackets, braces, `'`, backtick, `~` have no Russian-side answer: under
+  Russian their seats are letters.
 - The obvious tool for both is more `type` lines under shit (a character
   typed by shitd is the same in any layout). Nobody has drawn that grid yet.
 

@@ -44,6 +44,13 @@ optimum under the current pins.
   then chose к for it, its best seat by numbers (every other seat +3 to +34). A letter on a
   balanced hold-tap only misfires as F20 when the next key is pressed *and released*
   inside the hold, which normal rolling rarely does.
+- **shift on я ы , . types `: | < >`**, the English symbol on the same seat, never a
+  capital (bekh doesn't type Russian capitals; caps lock still gives Я Ы). They're four
+  mandatory-shift manipulators at the head of the rule (`SHIFTED` in `karabiner_rule.py`),
+  ahead of the letters' optional-shift ones. RussianWin has `: ` on shift+6 but `| < >`
+  only on option+shift (backslash, comma, period), sent with the **right** option because
+  kitty's `macos_option_as_alt left` turns a left option into alt. The nvim twins follow
+  the English shifted seat, modifiers included (Ы → `|`).
 - **ё is shift+esc**, outside the layout proper: the rule sends RussianWin's ё key
   (`grave_accent_and_tilde`) bare, so it's always a lowercase ё, never Ё. The model
   doesn't know about it: the corpus still counts every ё as е and parks ё on the virtual
@@ -135,7 +142,7 @@ curl -sLO https://downloads.wortschatz-leipzig.de/corpora/rus-ru_web-public_2019
   seen. With alt held, `e.key` is an option-symbol, so alt chords assume Gallium.
 - **Gallium's punctuation doesn't arrive as its own keycode.** Karabiner's "Gallium
   Colstag" rule sends the physical `,` seat (Gallium `'`) as **`slash`** (shifted:
-  `backslash`), `.` as `semicolon`, `/` as `period`, `p` as `comma`. Mapping by the
+  shift+`backslash`, a pipe), `.` as `semicolon`, `/` as `period`, `p` as `comma`. Mapping by the
   Gallium table instead of karabiner.json made the я key type a period. `GALCODE` in
   the template is the real map; letters are fine by the table.
 - **Russian Gallium steps aside while shit is held** (and fuck), so under Russian input a
@@ -149,7 +156,7 @@ curl -sLO https://downloads.wortschatz-leipzig.de/corpora/rus-ru_web-public_2019
   apostrophe" rule turns it into a bare `quote` keycode with alt stripped, which is how
   RussianWin has always given him э. The pad maps `Quote` to э in both modes; the future
   rule can leave that chord alone. The same rule turns alt + the right-hand block (Gallium
-  y o u / h a e / f ' ;) into digits, so no alt chord for a letter can live there.
+  y o u / h a e / f / ;) into digits, so no alt chord for a letter can live there.
 
 ## Next
 

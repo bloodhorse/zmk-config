@@ -92,9 +92,10 @@ presses the wrong key and a correct binding looks broken.
 
 | file / karabiner | q w e r t | y u i o p | a s d f g | h j k l ; | z x c v b | n m , . / |
 |---|---|---|---|---|---|---|
-| **what bekh presses** | b l d c v | j y o u , | n r t s g | p h a e i | x q m w z | k f ' ; . |
+| **what bekh presses** | b l d c v | j y o u , | n r t s g | p h a e i | x q m w z | k f / ; . |
 
-Digits, number-row symbols, modifiers and thumbs are the same in both.
+The `/` seat (QWERTY `,`) is Gallium's `'` on paper; the live rule sends it as
+`/`, shift `|`. Digits, number-row symbols, modifiers and thumbs are the same in both.
 **Chords go through the table too**: Karabiner translates cmd, ctrl and alt
 chords, baked or held. So a cell `LA(LG(C))` is alt+cmd+m. Keypad and arrows
 read literally.
@@ -170,7 +171,7 @@ mini; slots 3 and 4 are empty (`docs/layers.md`, which also has the F-row rule).
 
 **On the mac the digits live on shit, and the number row is the media row**
 (all Karabiner, `tools/shit_rules.py`, `docs/layers.md`). shit + the right
-block is a numpad (Gallium y o u / h a e / f ' ;, 0 on the right cmd thumb),
+block is a numpad (Gallium y o u / h a e / f / ;, 0 on the right cmd thumb),
 shit + shift + numpad digit types `@ # $ ^ &` in both languages (shitd
 `type`). The bare number row is brightness −/+, rewind, play, forward, mute;
 **3 4 5 6 bare are eaten and free, waiting for bekh to name them**. shift +
@@ -179,6 +180,11 @@ the row is eaten wherever the numpad's shift gives the same thing (English
 `?`), so the hand unlearns the row. shit + the row is a real F1..F10, shit +
 `]` `[` volume. The board still sends digits; cmd, alt and fuck digits are
 untouched. Under Russian, shift+esc types ё.
+
+**The bottom-right symbols match across languages**: shift on the `/` seat
+is `|` in both, Russian shift on я `,` `.` types `: < >` like English's
+shift on `; , .`, and fuck + the `/` seat is `\` in both (Karabiner,
+`docs/karabiner.md`). Russian capitals of я and ы need caps lock.
 
 **Every door is balanced, term 280, no idle window** (`mtb280` on Space and
 the pinkies, `ltb280` on Enter): the regime bekh's hands know. Hold-preferred
@@ -203,7 +209,9 @@ Open:
 - **The screens:** bekh lives with the storm by day (a strike every ~8 keys,
   `STRIKE_EVERY`) and the aurora at night. The tesseract and topo are parked in
   the emulator waiting for a change he hasn't named yet (`docs/oled.md`).
-- **Not pressed through yet:** the shifted number row (eaten in both
+- **Not pressed through yet:** the bottom-right symbols (shift on the `/`
+  seat `|` in both languages, Russian shift on я `,` `.` → `: < >` in kitty
+  and outside it, fuck + `/` → `\` in both, Enter + `/` unchanged), the shifted number row (eaten in both
   languages, Russian's `" № ; :` alive, shift+7 still `?`, cmd+shift+3/4/5
   and alt+shift+5 still firing), shift+esc → ё under Russian (lowercase, and
   not к), the Karabiner alt numpad, alt+`=` /
@@ -212,6 +220,12 @@ Open:
   shit numpad and its symbols in both languages, the bare media row, and
   shit + the row (a real F1, seen in `kitten show-key -m kitty`). The alt on
   Space is in daily use (alt-w, alt-tab, alt-d in shitd's log).
+- **fuck and shit chords move under Russian input.** shitd names a key by
+  its keycode through the ASCII layout, the English Gallium rule translates
+  under fuck and shit, and Russian Gallium steps aside for both. So under
+  Russian a fuck-x / shit-x letter chord fires on the key's QWERTY name:
+  fuck + bekh's e (Finder) arrives as fuck-l (the Mi Monitor dim). Known,
+  not fixed, waiting on bekh.
 - **`zmkctl verify` hangs** right after a clean `dump`, chained or alone
   (python holding `/dev/cu.usbmodem…`, no Studio running). Undiagnosed; the
   next try found the board off the cable.

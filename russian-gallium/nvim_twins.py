@@ -28,8 +28,11 @@ def gallium():
     rule = next(r for r in rules if r.get("description", "").startswith("Gallium Colstag (Lily58"))
     plain, shifted = {}, {}
     for m in rule["manipulators"]:
-        src, to = m["from"]["key_code"], m["to"][0]["key_code"]
-        (shifted if "shift" in m["from"].get("modifiers", {}).get("mandatory", []) else plain)[src] = to
+        src, to = m["from"]["key_code"], m["to"][0]
+        if "shift" in m["from"].get("modifiers", {}).get("mandatory", []):
+            shifted[src] = (to["key_code"], "left_shift" in to.get("modifiers", []))
+        else:
+            plain[src] = to["key_code"]
     return plain, shifted
 
 
@@ -47,7 +50,7 @@ def pairs():
             continue
         code = SEAT_CODE.get(seat, seat)
         out.append((ru, char(plain.get(code, code), False)))
-        out.append((ru.upper(), char(shifted[code], False) if code in shifted else char(plain.get(code, code), True)))
+        out.append((ru.upper(), char(*shifted[code]) if code in shifted else char(plain.get(code, code), True)))
     return out
 
 
