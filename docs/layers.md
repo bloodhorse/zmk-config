@@ -25,9 +25,15 @@ Plain QWERTY scancodes; Karabiner makes them Gallium. The number row sends
 plain digits and `]`, but **on the mac a bare digit is no longer a digit**:
 Karabiner's "Lily58 number row" makes it the media row (1 2 brightness −/+,
 7 8 9 rewind / play / forward, 0 mute; 3 4 5 6 eaten, free for bekh to name).
-Digits come from shit's numpad instead (below). Anything held with the digit
-passes through as before: cmd+digit, alt+digit, shift+digit's symbols, fuck
-chords. A game or gallium-off gets its digits back. The mini's row still types
+Digits come from shit's numpad instead (below). **shift + the row is eaten
+too** wherever shit + shift + numpad already gives the same character, so
+the hand stops reaching up there: under English shift + 1 2 3 4 5 6 8 9 0,
+under Russian shift + 1 5 8 9 0. Russian keeps shift + 2 3 4 6, its `" № ; :`,
+which exist nowhere else (the numpad's shift types the English set in both
+languages). shift+7 stays in both: pos 35's `?` taps `LS(N7)`, the same event
+as a held shift + 7, and Karabiner can't tell them apart. Other input sources
+keep the whole shifted row. Anything else held with the digit passes through
+as before: cmd+digit, alt+digit, cmd+shift+3/4/5, alt+shift+5, fuck chords. A game or gallium-off gets its digits back. The mini's row still types
 digits. An unshifted-symbols row was tried and reverted because it broke
 cmd+digit; that and the cross-language symbol problem live in
 [`musings_over_ru_layout.md`](musings_over_ru_layout.md).

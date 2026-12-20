@@ -173,9 +173,12 @@ mini; slots 3 and 4 are empty (`docs/layers.md`, which also has the F-row rule).
 block is a numpad (Gallium y o u / h a e / f ' ;, 0 on the right cmd thumb),
 shit + shift + numpad digit types `@ # $ ^ &` in both languages (shitd
 `type`). The bare number row is brightness −/+, rewind, play, forward, mute;
-**3 4 5 6 bare are eaten and free, waiting for bekh to name them**. shit +
-the row is a real F1..F10, shit + `]` `[` volume. The board still sends
-digits; modified digits (cmd, alt, shift, fuck) are untouched.
+**3 4 5 6 bare are eaten and free, waiting for bekh to name them**. shift +
+the row is eaten wherever the numpad's shift gives the same thing (English
+1–6 8 9 0, Russian 1 5 8 9 0; Russian keeps its `" № ; :`, shift+7 stays
+`?`), so the hand unlearns the row. shit + the row is a real F1..F10, shit +
+`]` `[` volume. The board still sends digits; cmd, alt and fuck digits are
+untouched. Under Russian, shift+esc types ё.
 
 **Every door is balanced, term 280, no idle window** (`mtb280` on Space and
 the pinkies, `ltb280` on Enter): the regime bekh's hands know. Hold-preferred
@@ -200,7 +203,10 @@ Open:
 - **The screens:** bekh lives with the storm by day (a strike every ~8 keys,
   `STRIKE_EVERY`) and the aurora at night. The tesseract and topo are parked in
   the emulator waiting for a change he hasn't named yet (`docs/oled.md`).
-- **Not pressed through yet:** the Karabiner alt numpad, alt+`=` /
+- **Not pressed through yet:** the shifted number row (eaten in both
+  languages, Russian's `" № ; :` alive, shift+7 still `?`, cmd+shift+3/4/5
+  and alt+shift+5 still firing), shift+esc → ё under Russian (lowercase, and
+  not к), the Karabiner alt numpad, alt+`=` /
   alt+shift+`=` (shitd's launchers), every fuck chord through the real board,
   and every fuck and shit chord on the mini. Pressed through on the mac: the
   shit numpad and its symbols in both languages, the bare media row, and

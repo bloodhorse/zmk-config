@@ -4,7 +4,8 @@
 1. "Lily58 shit (held F19)": F19 sets the `shit` variable and passes on to
    shitd. shit + number row 1..0 is a plain F1..F10, shit + ] [ is volume - / +.
 2. "Lily58 shit numpad": shit + the right-hand block types digits.
-3. "Lily58 number row": the bare row is the media row; 3 4 5 6 are eaten.
+3. "Lily58 number row": the bare row is the media row; 3 4 5 6 are eaten, and
+   so is shift + a row digit the shit numpad's shift already gives.
 
 They sit together where the shit rule always was (above the Gallium block, so
 they see raw QWERTY scancodes) and an old copy of each is replaced. Commit the
@@ -47,6 +48,16 @@ ROW = {
     "8": {"consumer_key_code": "play_or_pause"},
     "9": {"consumer_key_code": "fast_forward"},
     "0": {"consumer_key_code": "mute"},
+}
+
+# shift + a row digit, eaten where shit + shift + numpad already gives the same
+# character (so the hand stops reaching up there). Russian keeps shift 2 3 4 6:
+# its " № ; : exist nowhere else, since the numpad's shift types the English set
+# in both languages. shift+7 stays everywhere: the board's ? key (pos 35) taps
+# LS(N7), the same event as a held shift + 7. Other input sources: untouched.
+SHIFTED_EATEN = {
+    "^en$": "1 2 3 4 5 6 8 9 0".split(),
+    "^ru$": "1 5 8 9 0".split(),
 }
 
 # A bare key only: fuck is a variable, not a modifier, so fuck+3 looks bare
@@ -93,9 +104,11 @@ NUMPAD_DESC = (
 )
 ROW_DESC = (
     ROW_NAME + ": the bare digit row is the media row: 1 2 brightness - / +, 7 8 9 "
-    "rewind / play / forward, 0 mute; 3 4 5 6 eaten, free. Bare means no modifier "
-    "(caps lock aside) and not under fuck or shit, so cmd/alt/shift+digit, fuck-3 and "
-    "the rest are untouched; games and gallium-off keep digits. " + GEN
+    "rewind / play / forward, 0 mute; 3 4 5 6 eaten, free. shift + the row is eaten "
+    "where the shit numpad's shift gives the same thing: EN 1 2 3 4 5 6 8 9 0, RU 1 5 8 9 0 "
+    "(RU keeps \" № ; :), shift+7 stays (the board's ? key is LS(N7)). Bare means no modifier "
+    "(caps lock aside), shift means shift alone, neither under fuck or shit, so cmd/alt "
+    "chords, fuck-3 and the rest are untouched; games and gallium-off keep digits. " + GEN
 )
 
 
@@ -135,13 +148,17 @@ def numpad_rule():
 
 
 def row_rule():
-    return {
-        "description": ROW_DESC,
-        "manipulators": [
-            basic(BARE, d, {"optional": ["caps_lock"]}, [to or {"key_code": "vk_none"}])
-            for d, to in ROW.items()
-        ],
-    }
+    bare = [
+        basic(BARE, d, {"optional": ["caps_lock"]}, [to or {"key_code": "vk_none"}])
+        for d, to in ROW.items()
+    ]
+    shifted = [
+        basic(BARE + [{"type": "input_source_if", "input_sources": [{"language": lang}]}], d,
+              {"mandatory": ["shift"], "optional": ["caps_lock"]}, [{"key_code": "vk_none"}])
+        for lang, digits in SHIFTED_EATEN.items()
+        for d in digits
+    ]
+    return {"description": ROW_DESC, "manipulators": bare + shifted}
 
 
 def main():

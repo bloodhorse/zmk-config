@@ -26,10 +26,14 @@
    alt-.                     karabiner key f13
    alt-0                     hyprshit  exec /Users/bekh/tower/forge/hyprshit/probes/tile-toggle.sh
    fuck-0                    board     the next pattern on the right OLED (oled/fw/screen.c watches pinky + 0)
+   shift-0                   karabiner key vk_none
    fuck-1                    board     the next pattern on the left OLED (oled/fw/screen.c watches pinky + 1)
+   shift-1                   karabiner key vk_none
+   shift-2                   karabiner key vk_none
    shit-shift-2              hyprshit  type @
    alt-3                     hyprshit  exec ~/.local/bin/seer
    fuck-3                    hyprshit  exec screencapture -m ~/Desktop/"Screenshot $(date '+%Y-%m-%d at %H.%M.%S').png"
+   shift-3                   karabiner key vk_none
    fuck-ctrl-3               hyprshit  exec screencapture -m -c
 !! shift-cmd-3               macos     screenshot to file #28 (default)
 !! shift-cmd-3               karabiner exec screencapture
@@ -37,17 +41,22 @@
    ctrl-shift-cmd-3          macos     screenshot to clipboard #29 (default)
    alt-4                     hyprshit  exec ~/.local/bin/seer region
    fuck-4                    hyprshit  key shift-cmd-4
+   shift-4                   karabiner key vk_none
    fuck-ctrl-4               hyprshit  key ctrl-shift-cmd-4
    shift-cmd-4               macos     area screenshot to file #30
    shit-shift-4              hyprshit  type $
    ctrl-shift-cmd-4          macos     area screenshot to clipboard #31 (default)
    alt-5                     hyprshit  ws five
+   shift-5                   karabiner key vk_none
    alt-shift-5               hyprshit  move five
    shift-cmd-5               macos     screenshot options #184 (default)
-   shift-6                   karabiner key shift-7
+!! shift-6                   karabiner key vk_none
+!! shift-6                   karabiner key shift-7
    shit-shift-6              hyprshit  type ^
    shift-7                   karabiner key shift-/
    shit-shift-7              hyprshit  type &
+   shift-8                   karabiner key vk_none
+   shift-9                   karabiner key vk_none
    alt-;                     karabiner key 3
    alt-=                     hyprshit  launch apps
    cmd-=                     hyprshit  launch tray

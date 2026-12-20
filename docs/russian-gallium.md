@@ -44,9 +44,13 @@ optimum under the current pins.
   then chose к for it, its best seat by numbers (every other seat +3 to +34). A letter on a
   balanced hold-tap only misfires as F20 when the next key is pressed *and released*
   inside the hold, which normal rolling rarely does.
-- **ё is gone.** bekh never types ё, so the corpus counts every ё as е and ё has no key
-  (the model parks it on the virtual `chord` seat at zero frequency, undrawn). alt+е
-  can't hold it: е sits inside Karabiner's alt numpad block.
+- **ё is shift+esc**, outside the layout proper: the rule sends RussianWin's ё key
+  (`grave_accent_and_tilde`) bare, so it's always a lowercase ё, never Ё. The model
+  doesn't know about it: the corpus still counts every ё as е and parks ё on the virtual
+  `chord` seat at zero frequency, undrawn. alt+е couldn't hold it, since е sits inside
+  Karabiner's alt numpad block. Karabiner never runs a rule's output back through the
+  rules, so the grave the ё manipulator sends isn't turned into к by the grave seat's own
+  manipulator.
 - **э on alt+-** (left thumb holds Space = alt, right hand taps -; it was alt+⏎ until a fast Space-Enter roll kept sending messages): it already lives
   there in his ЙЦУКЕН habit. **ъ on the number-row `]`**, where stock ЙЦУКЕН keeps it too:
   a plain key, no chord, and ъ comes up maybe once a week. Before that it was alt + the ь
@@ -73,7 +77,7 @@ optimum under the current pins.
   frequencies over 35 symbols (33 letters, `,` `.`), each file weighted equally, ё → е.
   Fast (numpy over utf-32), 100 MB in 1.5 s.
 - `opt.py pins.json`: the scorer and the annealer. Seats are QWERTY scancodes (what the
-  board sends) plus two virtual seats: `alt+-` (э, a real seat: right index on the inner bottom key) and `chord` (ё's parking spot, never typed). Each seat: hand, finger,
+  board sends) plus two virtual seats: `alt+-` (э, a real seat: right index on the inner bottom key) and `chord` (ё's parking spot in the model; the real ё is shift+esc, outside it). Each seat: hand, finger,
   row, column, effort. The score is effort plus penalties for same-finger bigrams
   (weighted by distance, the heaviest), same-finger skipgrams, index stretches, scissors and
   redirects, minus a bonus for rolls. **The weights in `W` are guesses, not calibrated**: a
