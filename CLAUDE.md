@@ -200,14 +200,12 @@ Open:
 - **The screens:** bekh lives with the storm by day (a strike every ~8 keys,
   `STRIKE_EVERY`) and the aurora at night. The tesseract and topo are parked in
   the emulator waiting for a change he hasn't named yet (`docs/oled.md`).
-- **Not pressed through yet:** the bare number row and shit + the row (a
-  real F1 especially), the Russian comma on the shit numpad (bekh had digits
-  and `,` `.` working, then asked for the comma fix and hasn't confirmed it),
-  the Karabiner alt numpad, alt+`=` / alt+shift+`=` (shitd's launchers), every
-  fuck chord through the real board, and every fuck and shit chord on the
-  mini. The shit numpad and its symbols are pressed through on the mac, in
-  both languages. The alt on Space is in daily use (alt-w, alt-tab, alt-d in
-  shitd's log).
+- **Not pressed through yet:** the Karabiner alt numpad, alt+`=` /
+  alt+shift+`=` (shitd's launchers), every fuck chord through the real board,
+  and every fuck and shit chord on the mini. Pressed through on the mac: the
+  shit numpad and its symbols in both languages, the bare media row, and
+  shit + the row (a real F1, seen in `kitten show-key -m kitty`). The alt on
+  Space is in daily use (alt-w, alt-tab, alt-d in shitd's log).
 - **`zmkctl verify` hangs** right after a clean `dump`, chained or alone
   (python holding `/dev/cu.usbmodem…`, no Studio running). Undiagnosed; the
   next try found the board off the cable.
