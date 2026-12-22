@@ -6,10 +6,10 @@ sends the backslash key, the same \\ in both languages):
 1. "Lily58 shit (held F19)": F19 sets the `shit` variable and passes on to
    shitd. shit + number row 1..0 is a plain F1..F10, shit + ] [ is volume - / +.
 2. "Lily58 shit numpad": shit + the right-hand block types digits.
-3. "Lily58 three numpad": hold the bare 3 and the same block types digits, with
-   left alt ! @ # $ % ^ & * ( ), the same in both languages. The door bekh
-   uses; shit's numpad stays as the back way.
-4. "Lily58 number row": the bare row is the media row; 4 5 6 are eaten, and
+3. "Lily58 held 3 and 4": hold the bare 3 and the same block types digits, hold
+   the bare 4 and it types ! @ # $ % ^ & * ( ), the same in both languages. The
+   doors bekh uses; shit's numpad stays as the back way.
+4. "Lily58 number row": the bare row is the media row; 5 6 are eaten, and
    so is shift + a row digit the shit numpad's shift already gives.
 
 They sit together where the shit rule always was (above the Gallium block, so
@@ -29,7 +29,8 @@ import os
 PATH = os.path.expanduser("~/.config/karabiner/karabiner.json")
 SHIT_NAME = "Lily58 shit (held F19)"
 NUMPAD_NAME = "Lily58 shit numpad"
-THREE_NAME = "Lily58 three numpad"
+HELD_NAME = "Lily58 held 3 and 4"
+RETIRED = ("Lily58 three numpad",)  # old names, swept out on a run
 ROW_NAME = "Lily58 number row"
 BSLASH_NAME = "Lily58 fuck backslash"
 FALLBACK_ANCHOR = "Lily58 fuck (held F20)"
@@ -46,12 +47,12 @@ VOLUME = {
     "open_bracket": {"consumer_key_code": "volume_increment"},
 }
 
-# The bare row. None is eaten: free for whatever bekh names later. 3 is the
-# numpad's door (THREE_NAME), a rule of its own above this one.
+# The bare row. None is eaten: free for whatever bekh names later. 3 and 4
+# are the numpad's doors (HELD_NAME), a rule of their own above this one.
 ROW = {
     "1": {"consumer_key_code": "display_brightness_decrement"},
     "2": {"consumer_key_code": "display_brightness_increment"},
-    "4": None, "5": None, "6": None,
+    "5": None, "6": None,
     "7": {"consumer_key_code": "rewind"},
     "8": {"consumer_key_code": "play_or_pause"},
     "9": {"consumer_key_code": "fast_forward"},
@@ -98,8 +99,9 @@ RU_COMMA = {
 FUCK = {"type": "variable_if", "name": "fuck", "value": 1}
 
 THREE = {"type": "variable_if", "name": "three", "value": 1}
+FOUR = {"type": "variable_if", "name": "four", "value": 1}
 
-# What left alt makes of a digit under Russian where shift + the digit is another
+# What a held 4 makes of a digit under Russian where shift + the digit is another
 # symbol. RussianWin has all five on option + the digit, but option + 3 / 4 are
 # shitd's seer chords, so # and $ go out as F14 wires that shitd types as text.
 # Right option, because kitty makes the left one alt.
@@ -133,16 +135,16 @@ NUMPAD_DESC = (
     "reaches the app. Under Russian input the comma seat types a comma (Russian Gallium "
     "steps aside for shit, so it would be з). " + GEN
 )
-THREE_DESC = (
-    THREE_NAME + ": hold the bare 3 (dead on its own, no letter, no tap, so no timing) and the "
-    "right-hand block types digits, the same seats as the shit numpad. With left alt (held Space) too: "
-    "! @ # $ % ^ & * ( ) in both languages. alt and 3 go down in either order; a lone alt+3 does "
-    "nothing, so shitd's alt-3 never fires from this board. cmd+3 is untouched. "
+HELD_DESC = (
+    HELD_NAME + ": hold the bare 3 and the right-hand block types digits, the same seats as the "
+    "shit numpad; hold the bare 4 and it types ! @ # $ % ^ & * ( ) in both languages. Both held "
+    "is symbols, in any order. Neither key does anything alone and neither has a letter, so there "
+    "is no timing. cmd, alt and fuck chords on 3 and 4 are untouched. "
     "Under Russian # and $ leave as f14 / shift+f14, which shitd types. " + GEN
 )
 ROW_DESC = (
     ROW_NAME + ": the bare digit row is the media row: 1 2 brightness - / +, 7 8 9 "
-    "rewind / play / forward, 0 mute; 4 5 6 eaten, free, 3 is the numpad's door. shift + the row is eaten "
+    "rewind / play / forward, 0 mute; 5 6 eaten, free, 3 and 4 are the numpad's doors. shift + the row is eaten "
     "where the shit numpad's shift gives the same thing: EN 1 2 3 4 5 6 8 9 0, RU 1 5 8 9 0 "
     "(RU keeps \" № ; :), shift+7 stays (the board's ? key is LS(N7)). Bare means no modifier "
     "(caps lock aside), shift means shift alone, neither under fuck or shit, so cmd/alt "
@@ -194,24 +196,26 @@ def numpad_rule():
     }
 
 
-def three_rule():
-    door = {
-        **basic(BARE, "3", {"optional": ["caps_lock"]}, [{"set_variable": {"name": "three", "value": 1}}]),
-        "to_after_key_up": [{"set_variable": {"name": "three", "value": 0}}],
-    }
-    alt = {"mandatory": ["left_option"], "optional": ["caps_lock"]}
-    # alt (the board's held Space) may go down before 3. A lone alt+3 does nothing:
-    # passing it on at release fired things whenever the hand changed its mind.
-    alt_door = {**door, "from": {"key_code": "3", "modifiers": alt}}
+def held_rule():
+    doors = [
+        {
+            **basic(BARE, key, {"optional": ["caps_lock"]}, [{"set_variable": {"name": name, "value": 1}}]),
+            "to_after_key_up": [{"set_variable": {"name": name, "value": 0}}],
+        }
+        for key, name in (("3", "three"), ("4", "four"))
+    ]
+    # Symbols come first, so 4 wins when both are held. Only caps lock is optional:
+    # with cmd let through, 4 + cmd + a seat would be cmd+shift+3, a screenshot.
+    bare = {"optional": ["caps_lock"]}
     symbols = [
-        basic([RU, LILY, THREE], seat, alt, [RU_SYMBOL[digit]])
+        basic([RU, LILY, FOUR], seat, bare, [RU_SYMBOL[digit]])
         for seat, digit in NUMPAD.items() if digit in RU_SYMBOL
     ] + [
-        basic([LILY, THREE], seat, alt, [{"key_code": digit, "modifiers": ["left_shift"]}])
+        basic([LILY, FOUR], seat, bare, [{"key_code": digit, "modifiers": ["left_shift"]}])
         for seat, digit in NUMPAD.items()
     ]
     digits = [basic([LILY, THREE], seat, ANY, [{"key_code": digit}]) for seat, digit in NUMPAD.items()]
-    return {"description": THREE_DESC, "manipulators": [door, alt_door] + symbols + digits}
+    return {"description": HELD_DESC, "manipulators": doors + symbols + digits}
 
 
 def row_rule():
@@ -231,7 +235,7 @@ def row_rule():
 def main():
     c = json.load(open(PATH))
     rules = c["profiles"][0]["complex_modifications"]["rules"]
-    names = (BSLASH_NAME, SHIT_NAME, NUMPAD_NAME, THREE_NAME, ROW_NAME)
+    names = (BSLASH_NAME, SHIT_NAME, NUMPAD_NAME, HELD_NAME, ROW_NAME) + RETIRED
     desc = lambda r: r.get("description", "")
     old = [i for i, r in enumerate(rules) if desc(r).startswith(names)]
     if old:
@@ -239,9 +243,9 @@ def main():
     else:
         at = next(i for i, r in enumerate(rules) if desc(r).startswith(FALLBACK_ANCHOR)) + 1
     rules[:] = [r for r in rules if not desc(r).startswith(names)]
-    rules[at:at] = [bslash_rule(), shit_rule(), numpad_rule(), three_rule(), row_rule()]
+    rules[at:at] = [bslash_rule(), shit_rule(), numpad_rule(), held_rule(), row_rule()]
     open(PATH, "w").write(json.dumps(c, indent=4, ensure_ascii=False) + "\n")
-    print(f"fuck backslash, shit, numpad, three, number row at {at}..{at + 4}")
+    print(f"fuck backslash, shit, numpad, held 3 and 4, number row at {at}..{at + 4}")
 
 
 if __name__ == "__main__":

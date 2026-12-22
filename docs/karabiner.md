@@ -57,18 +57,17 @@ copies in place):
 - **"Lily58 shit numpad"**: shit + the right-hand block types digits. Under
   Russian the comma seat needs its own RU-gated manipulator (see the trap
   below).
-- **"Lily58 three numpad"**: a bare 3 held sets the `three` variable, and the
-  same block types digits; with left alt, `! @ # $ % ^ & * ( )` in both
-  languages. shitd never hears the door, so none of its chords had to move.
-  Under Russian `@ ^ &` are right_option + 2 6 7, but option + 3 / 4 are
-  shitd's seer chords, so `#` and `$` leave as `f14` / `shift-f14` and shitd
-  types them. `make chords` skips this rule.
-  A second door takes left alt + 3, so the order doesn't matter; alone it does
-  nothing. **Not cmd:** cmd+3 is a tab in every tabbed app, and a `to_if_alone`
-  that passed it on at release threw bekh into tab three whenever a symbol
-  didn't come. ctrl is free but uncomfortable for his thumb.
-- **"Lily58 number row"**: the bare row is the media row, 4 5 6 eaten
-  (`vk_none`), 3 is the numpad's door above. shift + a row digit is eaten too, gated per input source:
+- **"Lily58 held 3 and 4"**: a bare 3 held sets the `three` variable and the
+  same block types digits; a bare 4 held sets `four` and it types
+  `! @ # $ % ^ & * ( )` in both languages; both held is symbols. shitd never
+  hears the doors, so none of its chords had to move. Under Russian `@ ^ &` are
+  right_option + 2 6 7, but option + 3 / 4 are shitd's seer chords, so `#` and
+  `$` leave as `f14` / `shift-f14` and shitd types them. `make chords` skips
+  this rule. **No real modifier works as the symbol key:** cmd+3 is a tab in
+  every tabbed app, alt is a hold-tap (a wait on every lone symbol) and alt+3
+  is the seer, ctrl and shift are uncomfortable for his hand.
+- **"Lily58 number row"**: the bare row is the media row, 5 6 eaten
+  (`vk_none`), 3 and 4 are the numpad's doors above. shift + a row digit is eaten too, gated per input source:
   `^en$` 1 2 3 4 5 6 8 9 0, `^ru$` 1 5 8 9 0 (`SHIFTED_EATEN`). shift+7
   never is (pos 35's `LS(N7)` is the same event). "shift" there is mandatory
   shift with only caps lock optional, so cmd+shift+3/4/5 (screenshots) and
