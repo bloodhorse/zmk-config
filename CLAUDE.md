@@ -218,7 +218,7 @@ Open:
   `STRIKE_EVERY`) and the aurora at night. The tesseract and topo are parked in
   the emulator waiting for a change he hasn't named yet (`docs/oled.md`).
 - **Not pressed through yet:** the held-3 numpad, its symbols in both languages
-  (Russian `#` and `$` go through shitd), and 3 let go cleanly after cmd; alt + the right-hand block doing nothing,
+  (Russian `#` and `$` go through shitd), with cmd before 3 and after it, left cmd+3 alone still reaching the app; alt + the right-hand block doing nothing,
   alt+- still `'` / э and alt+shift+- `"`, Space + the right cmd thumb as
   alt+cmd; the rest of the bottom-right symbols (fuck + `/` → `\` in both,
   English shift + `/` → `|` if that wasn't the language bekh tried,

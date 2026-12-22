@@ -136,7 +136,8 @@ NUMPAD_DESC = (
 THREE_DESC = (
     THREE_NAME + ": hold the bare 3 (dead on its own, no letter, no tap, so no timing) and the "
     "right-hand block types digits, the same seats as the shit numpad. With left cmd held too: "
-    "! @ # $ % ^ & * ( ) in both languages. 3 goes down first, cmd first is a plain cmd+3. "
+    "! @ # $ % ^ & * ( ) in both languages. cmd and 3 go down in either order; a cmd+3 with nothing "
+    "pressed inside is the app's cmd+3, sent on release. "
     "Under Russian # and $ leave as f14 / shift+f14, which shitd types. " + GEN
 )
 ROW_DESC = (
@@ -199,6 +200,13 @@ def three_rule():
         "to_after_key_up": [{"set_variable": {"name": "three", "value": 0}}],
     }
     cmd = {"mandatory": ["left_command"], "optional": ["caps_lock"]}
+    # cmd may go down before 3. A cmd+3 with nothing pressed inside is still the
+    # app's cmd+3, sent as 3 comes up, so the numpad never waits for anything.
+    cmd_door = {
+        **door,
+        "from": {"key_code": "3", "modifiers": cmd},
+        "to_if_alone": [{"key_code": "3", "modifiers": ["left_command"]}],
+    }
     symbols = [
         basic([RU, LILY, THREE], seat, cmd, [RU_SYMBOL[digit]])
         for seat, digit in NUMPAD.items() if digit in RU_SYMBOL
@@ -207,7 +215,7 @@ def three_rule():
         for seat, digit in NUMPAD.items()
     ]
     digits = [basic([LILY, THREE], seat, ANY, [{"key_code": digit}]) for seat, digit in NUMPAD.items()]
-    return {"description": THREE_DESC, "manipulators": [door] + symbols + digits}
+    return {"description": THREE_DESC, "manipulators": [door, cmd_door] + symbols + digits}
 
 
 def row_rule():

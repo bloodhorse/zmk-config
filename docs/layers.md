@@ -27,7 +27,8 @@ Karabiner's "Lily58 number row" makes it the media row (1 2 brightness −/+,
 7 8 9 rewind / play / forward, 0 mute; 4 5 6 eaten, free for bekh to name; 3 is a numpad door).
 Digits come from shit's numpad (below) or, on trial, from **a held 3**: the same
 block, no timing (nothing else is on a bare 3), and with left cmd
-`! @ # $ % ^ & * ( )` in both languages. 3 goes down first; cmd first is cmd+3. **shift + the row is eaten
+`! @ # $ % ^ & * ( )` in both languages. cmd and 3 go down
+in either order; left cmd+3 with nothing pressed inside is the app's cmd+3, on release. **shift + the row is eaten
 too** wherever shit + shift + numpad already gives the same character, so
 the hand stops reaching up there: under English shift + 1 2 3 4 5 6 8 9 0,
 under Russian shift + 1 5 8 9 0. Russian keeps shift + 2 3 4 6, its `" № ; :`,
