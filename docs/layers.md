@@ -24,8 +24,10 @@ collector is `~/.hammerspoon/keycount.lua`, retired and commented out in
 Plain QWERTY scancodes; Karabiner makes them Gallium. The number row sends
 plain digits and `]`, but **on the mac a bare digit is no longer a digit**:
 Karabiner's "Lily58 number row" makes it the media row (1 2 brightness −/+,
-7 8 9 rewind / play / forward, 0 mute; 3 4 5 6 eaten, free for bekh to name).
-Digits come from shit's numpad instead (below). **shift + the row is eaten
+7 8 9 rewind / play / forward, 0 mute; 4 5 6 eaten, free for bekh to name; 3 is a numpad door).
+Digits come from shit's numpad (below) or, on trial, from **a held 3**: the same
+block, no timing (nothing else is on a bare 3), and with left cmd
+`! @ # $ % ^ & * ( )` in both languages. 3 goes down first; cmd first is cmd+3. **shift + the row is eaten
 too** wherever shit + shift + numpad already gives the same character, so
 the hand stops reaching up there: under English shift + 1 2 3 4 5 6 8 9 0,
 under Russian shift + 1 5 8 9 0. Russian keeps shift + 2 3 4 6, its `" № ; :`,
@@ -99,7 +101,7 @@ Karabiner makes under a held F19 reaches the app.
 **The F-row rule:** one key that fires something is an F-key wire; anything
 pressed as a combination is an `alt-`/`fuck-`/`shit-` line in `config/keys`.
 F13 is dictation, F17 the pad's couch key (dictate room), F18 neru's hints,
-F19 shit, F20 fuck; F14–F16 are free.
+F19 shit, F20 fuck, F14 the numpad's Russian `#` (shift: `$`); F15 and F16 are free.
 
 A key that becomes a hold is eaten under **every** modifier, so it needs a key
 nothing uses at all, bare or chorded. The spare keycodes in

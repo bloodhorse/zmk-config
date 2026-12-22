@@ -177,7 +177,10 @@ mini; slots 3 and 4 are empty (`docs/layers.md`, which also has the F-row rule).
 block is a numpad (Gallium y o u / h a e / f / ;, 0 on the right cmd thumb),
 shit + shift + numpad digit types `@ # $ ^ &` in both languages (shitd
 `type`). The bare number row is brightness −/+, rewind, play, forward, mute;
-**3 4 5 6 bare are eaten and free, waiting for bekh to name them**. shift +
+**4 5 6 bare are eaten and free, waiting for bekh to name them**.
+**A held 3 is a second numpad door, on trial** because the shit thumb is a bad
+reach: 3 + the block types digits, 3 + left cmd + the block the symbols, in both
+languages. shit's numpad stays until bekh picks one. shift +
 the row is eaten wherever the numpad's shift gives the same thing (English
 1–6 8 9 0, Russian 1 5 8 9 0; Russian keeps its `" № ; :`, shift+7 stays
 `?`), so the hand unlearns the row. shit + the row is a real F1..F10, shit +
@@ -214,7 +217,8 @@ Open:
 - **The screens:** bekh lives with the storm by day (a strike every ~8 keys,
   `STRIKE_EVERY`) and the aurora at night. The tesseract and topo are parked in
   the emulator waiting for a change he hasn't named yet (`docs/oled.md`).
-- **Not pressed through yet:** alt + the right-hand block doing nothing,
+- **Not pressed through yet:** the held-3 numpad, its symbols in both languages
+  (Russian `#` and `$` go through shitd), and 3 let go cleanly after cmd; alt + the right-hand block doing nothing,
   alt+- still `'` / э and alt+shift+- `"`, Space + the right cmd thumb as
   alt+cmd; the rest of the bottom-right symbols (fuck + `/` → `\` in both,
   English shift + `/` → `|` if that wasn't the language bekh tried,

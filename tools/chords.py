@@ -146,7 +146,8 @@ def hand():
 
 KARABINER = Path.home() / ".config/karabiner/karabiner.json"
 # the layout tables themselves and the mid-number twins, not claims
-KARABINER_SKIP = ("Gallium Colstag", "Gallium mod-combos", "Russian Gallium", "Colemak", "Lily58 numpad latch")
+KARABINER_SKIP = ("Gallium Colstag", "Gallium mod-combos", "Russian Gallium", "Colemak", "Lily58 numpad latch",
+                  "Lily58 three numpad")  # only live while 3 is held, which a chord can't spell
 GALLIUM = dict(zip("qwertyuiopasdfghjkl;zxcvbnm,./", "bldcvjyou,nrtsgphaeixqmwzkf';."))
 KB_MODS = {"command": "cmd", "option": "alt", "control": "ctrl", "shift": "shift"}
 KB_KEYS = {

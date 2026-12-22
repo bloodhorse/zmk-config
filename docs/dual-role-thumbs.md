@@ -83,6 +83,11 @@ F13     335/day     Escape  260/day
 - The home-row pinkies (24, 35) hold F20, hyprshit's `fuck`, on the same
   regime (`mtb280 F20`). They
   tap `~` and `?`, both rare enough that losing key repeat costs nothing.
+  **The left one can't become a plain, instant F20**: under Russian its tap is
+  к (`docs/russian-gallium.md`). An instant fuck with the letter on a lone
+  release turns a fast "ко" into a fuck chord, and bekh won't move к, make the
+  key differ by language, or swap ctrl with the shit thumb. A new instant
+  modifier needs a key with no letter on it, which is how the numpad got 3.
 
 The design rule underneath: **hot key, cold hold.** SpaceFN earns its bad
 reputation from people putting arrows and backspace behind Space. Only
