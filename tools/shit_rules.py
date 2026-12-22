@@ -7,8 +7,8 @@ sends the backslash key, the same \\ in both languages):
    shitd. shit + number row 1..0 is a plain F1..F10, shit + ] [ is volume - / +.
 2. "Lily58 shit numpad": shit + the right-hand block types digits.
 3. "Lily58 three numpad": hold the bare 3 and the same block types digits, with
-   left cmd ! @ # $ % ^ & * ( ), the same in both languages. A trial next to
-   shit's numpad, not instead of it.
+   left cmd ! @ # $ % ^ & * ( ), the same in both languages. The door bekh
+   uses; shit's numpad stays as the back way.
 4. "Lily58 number row": the bare row is the media row; 4 5 6 are eaten, and
    so is shift + a row digit the shit numpad's shift already gives.
 

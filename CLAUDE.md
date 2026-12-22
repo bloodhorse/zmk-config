@@ -172,15 +172,16 @@ Wired; Bluetooth isn't paired. **The pinkies hold F20, the outer thumbs F19**:
 fuck and shit are shitd's own modifiers on the mac and keyd layers on the
 mini; slots 3 and 4 are empty (`docs/layers.md`, which also has the F-row rule).
 
-**On the mac the digits live on shit, and the number row is the media row**
+**On the mac the digits live on a held 3 and on shit, and the number row is the media row**
 (all Karabiner, `tools/shit_rules.py`, `docs/layers.md`). shit + the right
 block is a numpad (Gallium y o u / h a e / f / ;, 0 on the right cmd thumb),
 shit + shift + numpad digit types `@ # $ ^ &` in both languages (shitd
 `type`). The bare number row is brightness −/+, rewind, play, forward, mute;
 **4 5 6 bare are eaten and free, waiting for bekh to name them**.
-**A held 3 is a second numpad door, on trial** because the shit thumb is a bad
-reach: 3 + the block types digits, 3 + left cmd + the block the symbols, in both
-languages. shit's numpad stays until bekh picks one. shift +
+**The held 3 is the numpad door bekh uses** (the shit thumb is a bad reach):
+3 + the block types digits, 3 + left cmd + the block the symbols, in both
+languages, cmd and 3 in either order. shit's numpad stays as the back way;
+retiring it is bekh's call. shift +
 the row is eaten wherever the numpad's shift gives the same thing (English
 1–6 8 9 0, Russian 1 5 8 9 0; Russian keeps its `" № ; :`, shift+7 stays
 `?`), so the hand unlearns the row. shit + the row is a real F1..F10, shit +
@@ -217,8 +218,8 @@ Open:
 - **The screens:** bekh lives with the storm by day (a strike every ~8 keys,
   `STRIKE_EVERY`) and the aurora at night. The tesseract and topo are parked in
   the emulator waiting for a change he hasn't named yet (`docs/oled.md`).
-- **Not pressed through yet:** the held-3 numpad, its symbols in both languages
-  (Russian `#` and `$` go through shitd), with cmd before 3 and after it, left cmd+3 alone still reaching the app; alt + the right-hand block doing nothing,
+- **Not pressed through yet:** the held-3 numpad feels good to bekh; still to
+  confirm are its symbols in both languages (Russian `#` and `$` go through shitd), with cmd before 3 and after it, left cmd+3 alone still reaching the app; alt + the right-hand block doing nothing,
   alt+- still `'` / э and alt+shift+- `"`, Space + the right cmd thumb as
   alt+cmd; the rest of the bottom-right symbols (fuck + `/` → `\` in both,
   English shift + `/` → `|` if that wasn't the language bekh tried,

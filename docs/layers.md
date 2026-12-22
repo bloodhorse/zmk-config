@@ -25,7 +25,7 @@ Plain QWERTY scancodes; Karabiner makes them Gallium. The number row sends
 plain digits and `]`, but **on the mac a bare digit is no longer a digit**:
 Karabiner's "Lily58 number row" makes it the media row (1 2 brightness −/+,
 7 8 9 rewind / play / forward, 0 mute; 4 5 6 eaten, free for bekh to name; 3 is a numpad door).
-Digits come from shit's numpad (below) or, on trial, from **a held 3**: the same
+Digits come from **a held 3**, the door bekh uses, or from shit's numpad (below): the same
 block, no timing (nothing else is on a bare 3), and with left cmd
 `! @ # $ % ^ & * ( )` in both languages. cmd and 3 go down
 in either order; left cmd+3 with nothing pressed inside is the app's cmd+3, on release. **shift + the row is eaten
