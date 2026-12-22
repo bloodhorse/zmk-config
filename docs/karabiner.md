@@ -58,13 +58,15 @@ copies in place):
   Russian the comma seat needs its own RU-gated manipulator (see the trap
   below).
 - **"Lily58 three numpad"**: a bare 3 held sets the `three` variable, and the
-  same block types digits; with left cmd, `! @ # $ % ^ & * ( )` in both
+  same block types digits; with left alt, `! @ # $ % ^ & * ( )` in both
   languages. shitd never hears the door, so none of its chords had to move.
   Under Russian `@ ^ &` are right_option + 2 6 7, but option + 3 / 4 are
   shitd's seer chords, so `#` and `$` leave as `f14` / `shift-f14` and shitd
   types them. `make chords` skips this rule.
-  A second door takes left cmd + 3, so the order doesn't matter: `to_if_alone`
-  gives the app its cmd+3 when 3 comes up with nothing pressed inside.
+  A second door takes left alt + 3, so the order doesn't matter; alone it does
+  nothing. **Not cmd:** cmd+3 is a tab in every tabbed app, and a `to_if_alone`
+  that passed it on at release threw bekh into tab three whenever a symbol
+  didn't come. ctrl is free but uncomfortable for his thumb.
 - **"Lily58 number row"**: the bare row is the media row, 4 5 6 eaten
   (`vk_none`), 3 is the numpad's door above. shift + a row digit is eaten too, gated per input source:
   `^en$` 1 2 3 4 5 6 8 9 0, `^ru$` 1 5 8 9 0 (`SHIFTED_EATEN`). shift+7

@@ -26,9 +26,9 @@ plain digits and `]`, but **on the mac a bare digit is no longer a digit**:
 Karabiner's "Lily58 number row" makes it the media row (1 2 brightness −/+,
 7 8 9 rewind / play / forward, 0 mute; 4 5 6 eaten, free for bekh to name; 3 is a numpad door).
 Digits come from **a held 3**, the door bekh uses, or from shit's numpad (below): the same
-block, no timing (nothing else is on a bare 3), and with left cmd
-`! @ # $ % ^ & * ( )` in both languages. cmd and 3 go down
-in either order; left cmd+3 with nothing pressed inside is the app's cmd+3, on release. **shift + the row is eaten
+block, no timing (nothing else is on a bare 3), and with alt (held Space)
+`! @ # $ % ^ & * ( )` in both languages. alt and 3 go down
+in either order; alt+3 on its own does nothing on this board (the seer's alt-3 is dead here, alt-4 lives). **shift + the row is eaten
 too** wherever shit + shift + numpad already gives the same character, so
 the hand stops reaching up there: under English shift + 1 2 3 4 5 6 8 9 0,
 under Russian shift + 1 5 8 9 0. Russian keeps shift + 2 3 4 6, its `" № ; :`,

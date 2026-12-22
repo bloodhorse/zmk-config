@@ -7,7 +7,7 @@ sends the backslash key, the same \\ in both languages):
    shitd. shit + number row 1..0 is a plain F1..F10, shit + ] [ is volume - / +.
 2. "Lily58 shit numpad": shit + the right-hand block types digits.
 3. "Lily58 three numpad": hold the bare 3 and the same block types digits, with
-   left cmd ! @ # $ % ^ & * ( ), the same in both languages. The door bekh
+   left alt ! @ # $ % ^ & * ( ), the same in both languages. The door bekh
    uses; shit's numpad stays as the back way.
 4. "Lily58 number row": the bare row is the media row; 4 5 6 are eaten, and
    so is shift + a row digit the shit numpad's shift already gives.
@@ -99,7 +99,7 @@ FUCK = {"type": "variable_if", "name": "fuck", "value": 1}
 
 THREE = {"type": "variable_if", "name": "three", "value": 1}
 
-# What left cmd makes of a digit under Russian where shift + the digit is another
+# What left alt makes of a digit under Russian where shift + the digit is another
 # symbol. RussianWin has all five on option + the digit, but option + 3 / 4 are
 # shitd's seer chords, so # and $ go out as F14 wires that shitd types as text.
 # Right option, because kitty makes the left one alt.
@@ -135,9 +135,9 @@ NUMPAD_DESC = (
 )
 THREE_DESC = (
     THREE_NAME + ": hold the bare 3 (dead on its own, no letter, no tap, so no timing) and the "
-    "right-hand block types digits, the same seats as the shit numpad. With left cmd held too: "
-    "! @ # $ % ^ & * ( ) in both languages. cmd and 3 go down in either order; a cmd+3 with nothing "
-    "pressed inside is the app's cmd+3, sent on release. "
+    "right-hand block types digits, the same seats as the shit numpad. With left alt (held Space) too: "
+    "! @ # $ % ^ & * ( ) in both languages. alt and 3 go down in either order; a lone alt+3 does "
+    "nothing, so shitd's alt-3 never fires from this board. cmd+3 is untouched. "
     "Under Russian # and $ leave as f14 / shift+f14, which shitd types. " + GEN
 )
 ROW_DESC = (
@@ -199,23 +199,19 @@ def three_rule():
         **basic(BARE, "3", {"optional": ["caps_lock"]}, [{"set_variable": {"name": "three", "value": 1}}]),
         "to_after_key_up": [{"set_variable": {"name": "three", "value": 0}}],
     }
-    cmd = {"mandatory": ["left_command"], "optional": ["caps_lock"]}
-    # cmd may go down before 3. A cmd+3 with nothing pressed inside is still the
-    # app's cmd+3, sent as 3 comes up, so the numpad never waits for anything.
-    cmd_door = {
-        **door,
-        "from": {"key_code": "3", "modifiers": cmd},
-        "to_if_alone": [{"key_code": "3", "modifiers": ["left_command"]}],
-    }
+    alt = {"mandatory": ["left_option"], "optional": ["caps_lock"]}
+    # alt (the board's held Space) may go down before 3. A lone alt+3 does nothing:
+    # passing it on at release fired things whenever the hand changed its mind.
+    alt_door = {**door, "from": {"key_code": "3", "modifiers": alt}}
     symbols = [
-        basic([RU, LILY, THREE], seat, cmd, [RU_SYMBOL[digit]])
+        basic([RU, LILY, THREE], seat, alt, [RU_SYMBOL[digit]])
         for seat, digit in NUMPAD.items() if digit in RU_SYMBOL
     ] + [
-        basic([LILY, THREE], seat, cmd, [{"key_code": digit, "modifiers": ["left_shift"]}])
+        basic([LILY, THREE], seat, alt, [{"key_code": digit, "modifiers": ["left_shift"]}])
         for seat, digit in NUMPAD.items()
     ]
     digits = [basic([LILY, THREE], seat, ANY, [{"key_code": digit}]) for seat, digit in NUMPAD.items()]
-    return {"description": THREE_DESC, "manipulators": [door, cmd_door] + symbols + digits}
+    return {"description": THREE_DESC, "manipulators": [door, alt_door] + symbols + digits}
 
 
 def row_rule():
