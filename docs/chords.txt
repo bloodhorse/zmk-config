@@ -3,6 +3,7 @@
 
 ## f-keys
    f13                       hyprshit  dictate toggle
+   cmd-f13                   hyprshit  dictate wtf
    shift-f13                 hyprshit  launch dictate
    f14                       hyprshit  type #
    shift-f14                 hyprshit  type $
@@ -12,7 +13,7 @@
    f20                       hyprshit  held as fuck (eaten, a modifier of ours)
 
 ## free f-seats (modifier sets nobody holds; f21+ do not exist on macOS)
-   f13  alt ctrl cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
+   f13  alt ctrl alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
    f14  alt ctrl cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
    f15  bare alt ctrl shift cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
    f16  bare alt ctrl shift cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
@@ -101,7 +102,6 @@
    alt-shift-h               hyprshit  place left-half
    fuck-ctrl-h               hyprshit  key cmd-alt-h
    alt-j                     hyprshit  exec /Users/bekh/bin/jot-toggle.sh
-   alt-l                     hyprshit  app com.mitchellh.ghostty.comet
    fuck-l                    hyprshit  exec /Users/bekh/bin/display-dim-toggle "--nameLike=Mi Monitor"
    fn-alt-ctrl-left          macos     window tiling #240
    cmd-m                     hyprshit  nop
