@@ -17,15 +17,18 @@ no save command after a key write, so it should hold across a replug; not proven
 
 | key | sends | for |
 |---|---|---|
-| 0 (left) | F17 | the couch key: a take for the yappin room (`f17 dictate room` in hyprshit's `config/keys`) |
-| 1 | F13 | dictate toggle (hyprshit's `dictated`) |
-| 2 | F18 | neru's hints |
+| 0 (left) | F16 | a sign to Lightning |
+| 1 | shift+F16 (`32:2:107:0`) | a sign to Lightning |
+| 2 | alt+F16 (`32:4:107:0`) | a sign to Lightning |
 | 16-18 | macros 14, 12, 15 | the knob, probably; untouched |
 | 19-21 | mute, vol up, vol down | the knob |
 
-Key 0 was macro 0 before F17. Before giving it a new key, check `docs/chords.txt` and the F-row
-owners: F13 dictate, F18 neru, F19 the lily's shit, F20 fuck. F16 and F17 were the free ones;
-F17 is the pad's now. F14/F15 are brightness on some keyboards, stay off them.
+The three are for the signs in Lightning (`~/tower/forge/lightning/docs/sky.md`), a press held as long as he holds it: the pad
+sends a real down and a real up, measured by his hand (0.65, 3.24 and 4.53 s). Lightning doesn't listen to them yet.
+
+Before giving one a new key, check `docs/chords.txt` and the F-row owners: F13 dictate, F17 the couch take, F18 neru, F19
+the lily's shit, F20 fuck. F16 was the free one, with every modifier. F14/F15 are brightness on some keyboards, stay off them.
+A chord goes in raw: `set 1 32:<modifiers>:<usage>:0`, 1 ctrl, 2 shift, 4 alt, 8 cmd.
 
 ## the protocol
 

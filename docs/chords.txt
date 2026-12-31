@@ -104,10 +104,10 @@
    alt-j                     hyprshit  exec /Users/bekh/bin/jot-toggle.sh
    fuck-l                    hyprshit  exec /Users/bekh/bin/display-dim-toggle "--nameLike=Mi Monitor"
    fn-alt-ctrl-left          macos     window tiling #240
+   alt-m                     hyprshit  exec ws=$(~/.local/bin/shit windows | awk -F'\t' '$2 == "mpv" { print $4; exit }'); [ -n "$ws" ] && ~/.local/bin/shit ws "$ws"
    cmd-m                     hyprshit  nop
    shit-m                    hyprshit  mode
    alt-cmd-m                 hyprshit  mode
-   alt-shift-m               hyprshit  app com.mimestream.Mimestream
    alt-o                     karabiner key vk_none
    fuck-ctrl-o               hyprshit  key cmd-alt-k
    alt-shift-p               hyprshit  exec /Users/bekh/bin/span-play
