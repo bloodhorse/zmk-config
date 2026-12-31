@@ -102,7 +102,7 @@ Karabiner makes under a held F19 reaches the app.
 **The F-row rule:** one key that fires something is an F-key wire; anything
 pressed as a combination is an `alt-`/`fuck-`/`shit-` line in `config/keys`.
 F13 is dictation, F17 the pad's couch key (dictate room), F18 neru's hints,
-F19 shit, F20 fuck, F14 the numpad's Russian `#` (shift: `$`); F15 and F16 are free.
+F19 shit, F20 fuck, F14 the numpad's Russian `#` (shift: `$`), F16 the desk pad's three signs (`pad/README.md`); F15 is free.
 
 A key that becomes a hold is eaten under **every** modifier, so it needs a key
 nothing uses at all, bare or chorded. The spare keycodes in

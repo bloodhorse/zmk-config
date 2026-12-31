@@ -3,3 +3,6 @@
 f18 neru hints (shift: right click, alt: grid, ctrl: vision hints; again closes)
 fuck-1 board the next pattern on the left OLED (oled/fw/screen.c watches pinky + 1)
 fuck-0 board the next pattern on the right OLED (oled/fw/screen.c watches pinky + 0)
+f16 lightning the desk pad's left key: a sign, held (pad/README.md)
+shift-f16 lightning the desk pad's middle key: a sign, held
+alt-f16 lightning the desk pad's right key: a sign, held

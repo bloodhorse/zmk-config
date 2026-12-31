@@ -7,6 +7,9 @@
    shift-f13                 hyprshit  launch dictate
    f14                       hyprshit  type #
    shift-f14                 hyprshit  type $
+   f16                       lightning the desk pad's left key: a sign, held (pad/README.md)
+   alt-f16                   lightning the desk pad's right key: a sign, held
+   shift-f16                 lightning the desk pad's middle key: a sign, held
    f17                       hyprshit  dictate room
    f18                       neru      hints (shift: right click, alt: grid, ctrl: vision hints; again closes)
    f19                       hyprshit  held as shit (eaten, a modifier of ours)
@@ -16,7 +19,7 @@
    f13  alt ctrl alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
    f14  alt ctrl cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
    f15  bare alt ctrl shift cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
-   f16  bare alt ctrl shift cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
+   f16  ctrl cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
    f17  alt ctrl shift cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
    f18  alt ctrl shift cmd alt-ctrl alt-shift alt-cmd ctrl-shift ctrl-cmd shift-cmd alt-ctrl-shift alt-ctrl-cmd alt-shift-cmd ctrl-shift-cmd alt-ctrl-shift-cmd
    f19  none: held as a modifier, every chord on it is eaten
